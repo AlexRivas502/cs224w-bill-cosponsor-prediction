@@ -283,6 +283,23 @@ CI averaged over seeds. Heuristics are deterministic.
 | G2 R-GCN | 0.8043 +- 0.0075 | 0.8095 +- 0.0022 [0.776, 0.838] | 0.1543 |
 | G3 LightGCN-feat | 0.8013 +- 0.0074 | 0.8252 +- 0.0022 [0.797, 0.850] | 0.1618 |
 
+Task 2 Recall@k (test 117, one ranked list of all 12,953 bills, 364 positives; mean +- sd over 3 seeds; maximum
+k/364 below k = 364):
+
+| model | Recall@20 | Recall@100 | Recall@500 [95% CI] |
+|---|---|---|---|
+| prior | 0.0015 | 0.0077 | 0.0386 [0.036, 0.041] |
+| eb_committee | 0.0061 | 0.0449 | 0.1943 [0.132, 0.265] |
+| TabLogReg | 0.0165 | 0.0797 | 0.2390 [0.181, 0.290] |
+| TabGBDT | 0.0156 +- 0.0057 | 0.0806 +- 0.0088 | 0.2738 +- 0.0016 [0.213, 0.323] |
+| PairMLP | 0.0156 +- 0.0042 | 0.0815 +- 0.0069 | 0.2509 +- 0.0151 [0.192, 0.312] |
+| G1 HeteroSAGE | 0.0192 +- 0.0000 | 0.0833 +- 0.0016 | 0.2711 +- 0.0104 [0.211, 0.332] |
+| G2 R-GCN | 0.0174 +- 0.0032 | 0.0815 +- 0.0088 | 0.2885 +- 0.0120 [0.223, 0.346] |
+| G3 LightGCN-feat | 0.0174 +- 0.0032 | 0.0916 +- 0.0042 | 0.2949 +- 0.0168 [0.237, 0.350] |
+
+Recall@k is computed tie-aware (`evaluate.recall_at_k`: a tied group straddling rank k counts pro rata) with
+the same sponsor-cluster bootstrap as AUROC and AP. At k = 20 the differences are 0-2 bills and pure noise.
+
 Note: eb_rate_t0safe (0.5598) reproduces the split study's fold-117 value exactly (`digest_D.md`). It is
 0.63-0.67 on folds 112-115 and 0.57 on 116: Congresses 116-117 are simply harder for the policy-area rate.
 

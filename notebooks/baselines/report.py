@@ -159,7 +159,7 @@ def comparison_table(df: pd.DataFrame, task: str, fold: int, t0: int = 0) -> pd.
     (Recall@20 / AUROC: mean over seeds, '+- sd' when there are several seeds, test with the 95% cluster
     bootstrap CI averaged over seeds) plus the secondary test metrics."""
     main = "Recall@20" if task == "t1" else "AUROC"
-    others = ["Recall@10", "NDCG@20"] if task == "t1" else ["AP"]
+    others = ["Recall@10", "NDCG@20"] if task == "t1" else ["AP", "Recall@20", "Recall@100", "Recall@500"]
     d = df[(df.task == task) & (df.fold == fold) & (df.t0 == t0)]
     if d.empty:
         return pd.DataFrame()

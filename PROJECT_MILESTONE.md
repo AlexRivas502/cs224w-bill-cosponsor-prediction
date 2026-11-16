@@ -107,10 +107,11 @@ Graphs are trained full-batch, one graph per Congress, and the whole baseline no
 
 **Question (node classification):** will a law-capable bill be **reported out of committee within 180 days** of introduction? Most bills never get that far: only 5.6% of the 110,802 uncensored bills do, and 2.8% in our test Congress (117).
 
-**Metrics: AUROC (headline) and average precision (AP).**
+**Metrics: AUROC (headline), average precision (AP), and Recall@20, @100 and @500.**
 - **Accuracy is useless here.** A model that predicts "no" for every bill is 97% accurate.
 - **AUROC** is the probability that a random advancing bill is scored above a random stalled one. It needs no decision threshold, and it does not depend on the base rate, which varies between Congresses (from about 3% to 9%). That makes it the fairest number for comparing models across Congresses. Random = 0.5.
 - **AP** focuses on the top of the ranking, which is what a user acting on the top predictions cares about. Random AP equals the positive rate (0.028), so it shows how far above chance a model is.
+- **Recall@k** ranks every test bill in one list and asks what share of all advancing bills lands in the top *k*: a fixed shortlist, as in "which 100 bills should we watch this Congress?". With 364 advancing bills in Congress 117, the maximum is k/364 for k below 364 (0.055 at k = 20, 0.275 at k = 100).
 
 ### 5.2 Baselines and why they fit this task
 
@@ -142,6 +143,22 @@ Test Congress 117 has 12,953 bills, 2.8% positive. Learned models show the mean 
 | R-GCN | 0.804 | 0.810 [0.776, 0.838] | 0.154 |
 | **LightGCN-feat** | 0.801 | **0.825** [0.797, 0.850] | **0.162** |
 | Kumo Relational | *to be added* | | |
+
+**Recall@k on test Congress 117** (mean over 3 seeds; 364 advancing bills; random = k/12,953):
+
+| Model | Recall@20 | Recall@100 | Recall@500 |
+|---|---|---|---|
+| Prior (random) | 0.002 | 0.008 | 0.039 |
+| Committee report rate (heuristic) | 0.006 | 0.045 | 0.194 |
+| Logistic regression (bill features) | 0.016 | 0.080 | 0.239 |
+| Gradient-boosted trees (bill features) | 0.016 | 0.081 | 0.274 |
+| PairMLP (no message passing) | 0.016 | 0.082 | 0.251 |
+| HeteroSAGE | **0.019** | 0.083 | 0.271 |
+| R-GCN | 0.017 | 0.082 | 0.289 |
+| **LightGCN-feat** | 0.017 | **0.092** | **0.295** |
+| *Maximum possible* | *0.055* | *0.275* | *1.000* |
+
+In plain numbers, LightGCN-feat's top 100 bills contain about 33 of the 364 that advance (a third of its shortlist), against 3 at random and 16 for the committee report rate. Its top 500 contain 107 of them, about 30%. At k = 20 and k = 100 the learned models are within each other's CIs (about ±0.03 at k = 100); at k = 500 the GNNs lead PairMLP by 0.02-0.04 and LightGCN-feat leads gradient-boosted trees by 0.02, the same ordering as AUROC, but these gaps are still inside the CIs (about ±0.06).
 
 **What this shows.** The learned models clearly beat the heuristics (+0.08 AUROC over the committee report rate). But most of the signal sits in the bill's own features: who sponsors it, which committees it goes to, and how many original cosponsors it has. Gradient-boosted trees on those features alone reach 0.820. HeteroSAGE and R-GCN do not beat them, and LightGCN only ties them (+0.005, within noise). For this task, a tabular model is the bar the graph has to clear.
 

@@ -19,7 +19,7 @@ SIMPLE_FOLD = 117
 LOCKED_FOLD = 118
 EXCLUDED_CONGRESS = 119         # in progress, never loaded as labels
 T1_METRICS = ("Recall@10", "Recall@20", "NDCG@20")
-T2_METRICS = ("AUROC", "AP", "AP_lift")
+T2_METRICS = ("AUROC", "AP", "AP_lift", "Recall@20", "Recall@100", "Recall@500")
 D_MDE = {"t1": 0.01, "t2": 0.01}            # minimum detectable effects of the split study (digest_D.md); the
                                             # only MDE constant: report.MDE imports it
 D_TOL = {"t1": 0.005, "t2": 0.01}           # adoption thresholds of the offline search (section 6.2)

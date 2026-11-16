@@ -326,7 +326,7 @@ Total: about 25 fits at about 1-2 min each with 4 threads. PairMLP inherits G1's
 ## 7. Evaluation and reporting (`evaluate.py`, `report.py`)
 
 - **Task 1.** Per-bill [Recall@10, Recall@20, NDCG@20] from `rank_metrics(S, Pos)` with `S[Excl] = -inf`, over the same `T1Block`s. Assert that bill codes are identical across models. t0 = 0 is primary; `T0_LIST = (0, 7)` adds a separately trained t0 = 7 model. Breakdowns: by chamber, and by new-legislator positives (pop over 108..k-1 = 0: hit@20 share).
-- **Task 2.** AUROC, AP and AP lift from `auc_ap`, per fold, plus House and Senate rows. Never pool across folds.
+- **Task 2.** AUROC, AP and AP lift from `auc_ap`, and Recall@20/100/500 from `recall_at_k`, per fold, plus House and Senate rows. Never pool across folds.
 - **CIs.** 95% cluster bootstrap by sponsor, B = 500. The weights come from `boot_weights(clusters, key)` with key = (fold, task, t0, "eval"), so models in one evaluation unit share the same resamples. A bill bootstrap is also reported.
 - **Paired differences.** Each GNN against:
   - Task 1: the best same-protocol heuristic, co-support, and PairMLP

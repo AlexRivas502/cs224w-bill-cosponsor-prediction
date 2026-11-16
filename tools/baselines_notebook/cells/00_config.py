@@ -5,7 +5,7 @@
 # package next to this notebook; each section below is a few lines of explanation and a few calls.
 # Full rationale, citations and results: `docs/BASELINES.md`.
 #
-# - **Bill advancement:** is a law-capable bill reported out of committee within 180 days? Metric: AUROC (and AP).
+# - **Bill advancement:** is a law-capable bill reported out of committee within 180 days? Metric: AUROC (and AP, Recall@20/100/500).
 # - **Cosponsor prediction:** rank the eligible legislators by who cosponsors a new bill in the next 30 days.
 #   Metric: Recall@20 over the full eligible pool (and Recall@10, NDCG@20).
 # - **Split:** by Congress. Simple mode = fold 117: train up to 115, validate on 116, retrain up to 116, test on

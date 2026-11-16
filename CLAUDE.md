@@ -13,7 +13,7 @@ the project, and `docs/BASELINES.md` for why every model, loss and hyperparamete
   (t0, t0+30]. Metrics: **Recall@20** (headline), Recall@10, NDCG@20, over the full pool (no sampled negatives).
 - **Bill advancement (Task 2, `t2`):** node classification. Is a law-capable bill (HR, S, HJRES, SJRES) reported
   out of committee within 180 days? Information at introduction only (t0 = 0), policy area hidden. Metrics:
-  **AUROC** (headline) and AP. About 2.8% positive in Congress 117.
+  **AUROC** (headline), AP, and Recall@20/100/500 over one ranked list of all test bills. About 2.8% positive in Congress 117.
 - **Split (rolling origin by Congress):** fold c trains GNNs on 109..c-2, validates on c-1, refits on 109..c-1 and
   tests on c. Simple mode = fold 117; rolling mode = folds 112-117. 108 is history only. **118 is the locked
   final test**: scored once, at the very end, behind `LOCKED_118`.

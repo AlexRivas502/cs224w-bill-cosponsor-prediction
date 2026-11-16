@@ -18,6 +18,7 @@ TOPK = 20
 BOOT_B = 500
 T1_METRIC_NAMES = ("Recall@10", "Recall@20", "NDCG@20")
 MIDX = {"Recall@10": 0, "Recall@20": 1, "NDCG@20": 2}
+T2_RECALL_K = (20, 100, 500)                 # Task-2 Recall@k over the whole ranked list of test bills
 
 
 def boot_weights(clusters, key, B: int = BOOT_B) -> np.ndarray:
@@ -78,6 +79,25 @@ def auc_ap(s, y, W) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return auc, ap, P / (P + N)
 
 
+def recall_at_k(s, y, W, ks=T2_RECALL_K) -> np.ndarray:
+    """Weighted Recall@k for every row of W and every k: [n_rows, len(ks)]. Tie-aware: a group of tied scores
+    that straddles position k contributes its positives pro rata (the expectation under random tie-breaking),
+    and W counts each bill as that many copies (bootstrap resamples)."""
+    s = np.asarray(s, float)
+    y = np.asarray(y, float)
+    W = np.atleast_2d(W)
+    uniq, inv = np.unique(-s, return_inverse=True)
+    A = sparse.csr_matrix((np.ones(len(s)), (np.arange(len(s)), inv)), shape=(len(s), len(uniq)))
+    Pg = np.asarray((A.T @ (W * y).T).T)
+    Tg = np.asarray((A.T @ W.T).T)
+    before = np.cumsum(Tg, 1) - Tg
+    out = []
+    for k in ks:
+        take = np.divide(np.clip(k - before, 0, None), Tg, out=np.zeros_like(Tg), where=Tg > 0).clip(0, 1)
+        out.append((Pg * take).sum(1) / Pg.sum(1))
+    return np.stack(out, 1)
+
+
 def auroc(s, y) -> float:
     """Point AUROC (tie-aware)."""
     return float(auc_ap(s, y, np.ones((1, len(y))))[0][0])
@@ -110,7 +130,8 @@ def summarize_t1(per_bill: dict, codes: np.ndarray, corpus: Corpus, key, B: int 
 
 
 def summarize_t2(scores: dict, rows: pd.DataFrame, key, B: int = BOOT_B) -> list[dict]:
-    """AUROC, AP and AP lift with cluster and bill bootstrap CIs per model (paired resamples)."""
+    """AUROC, AP, AP lift and Recall@{20, 100, 500} with cluster and bill bootstrap CIs per model (paired
+    resamples)."""
     # ported from 40_splits.py:_t2_summarize
     y = rows.y.to_numpy()
     Wc = boot_weights(rows.cluster.to_numpy(), key, B)
@@ -119,7 +140,9 @@ def summarize_t2(scores: dict, rows: pd.DataFrame, key, B: int = BOOT_B) -> list
     for b, s in scores.items():
         auc, ap, prev = auc_ap(s, y, Wc)
         aucb, apb, prevb = auc_ap(s, y, Wb)
-        for mname, est, estb in (("AUROC", auc, aucb), ("AP", ap, apb), ("AP_lift", ap / prev, apb / prevb)):
+        rk, rkb = recall_at_k(s, y, Wc), recall_at_k(s, y, Wb)
+        recalls = [(f"Recall@{k}", rk[:, j], rkb[:, j]) for j, k in enumerate(T2_RECALL_K)]
+        for mname, est, estb in [("AUROC", auc, aucb), ("AP", ap, apb), ("AP_lift", ap / prev, apb / prevb)] + recalls:
             lo, hi = np.percentile(est[1:], [2.5, 97.5])
             lob, hib = np.percentile(estb[1:], [2.5, 97.5])
             res.append(dict(model=b, metric=mname, value=float(est[0]), ci_low=float(lo), ci_high=float(hi),
