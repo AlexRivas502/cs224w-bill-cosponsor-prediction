@@ -81,6 +81,7 @@ SEEDS = (0, 1, 2)
 PROTOCOL = "stream"
 CONFIG_SET = "round3"
 MAX_EVAL = 117
+MAX_FIT = 116           # highest Congress a PrefixData may train on; only improvements.holdout raises it to 117
 REF_NAME = "lineage_g3"
 R2_REF_CELL = "lineage_g3__z"
 R2_CANDIDATE = "gym_t1_F1__rm"
@@ -329,7 +330,7 @@ class PrefixData:
         self.phi_norm = "global"
         self.fit_congresses = tuple(data0.fit_congresses)
         ev = set(data0.congresses) - set(data0.fit_congresses)
-        assert max(self.fit_congresses) <= 116 and not {117, 118, 119} & set(self.fit_congresses)
+        assert max(self.fit_congresses) <= MAX_FIT and not {118, 119} & set(self.fit_congresses)
         assert ev and max(self.fit_congresses) < min(ev)
         self.graphs, self.blocks, self.tpos, self.phi, self.checks = {}, {}, {}, {}, {}
         self.checked, self.released = bool(check), False

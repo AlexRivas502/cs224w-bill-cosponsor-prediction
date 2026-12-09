@@ -22,9 +22,9 @@ Run them in order in Google Colab. Each starts with the same two setup cells.
 |---|---|---|
 | [CS224W - 01 Data Parsing](CS224W%20-%2001%20Data%20Parsing.ipynb) | Downloads the raw data (GovInfo bulk files, Congress.gov API) and builds the 21 Parquet tables. Skips anything already in your Drive | seconds if the tables are there; ~2 h from scratch |
 | [CS224W - 02 Data Exploration](CS224W%20-%2002%20Data%20Exploration.ipynb) | The charts that shaped the evaluation protocol, the baselines and the new edge type | a few minutes |
-| [CS224W - 03 Heuristic & Graph Baselines](CS224W%20-%2003%20Heuristic%20%26%20Graph%20Baselines.ipynb) | Heuristics, tabular models, PairMLP and three GNNs on both tasks | instant (saved results); ~45–60 min to re-run |
+| [CS224W - 03 Heuristic & Graph Baselines](CS224W%20-%2003%20Heuristic%20%26%20Graph%20Baselines.ipynb) | Heuristics, tabular models, PairMLP and three GNNs on both tasks | instant (saved results); ~45–60 min to re-run, and about the same for the holdout (Congress 118) |
 | [CS224W - 04 Kumo Relational](CS224W%20-%2004%20Kumo%20Relational.ipynb) *(in progress)* | The Kumo Relational foundation-model baseline | – |
-| [CS224W - 05 Graph Based Improvements](CS224W%20-%2005%20Graph%20Based%20Improvements.ipynb) | Lineage edges and prefix training (adopted), and two ideas that did not help | ~1–3 min; retraining optional |
+| [CS224W - 05 Graph Based Improvements](CS224W%20-%2005%20Graph%20Based%20Improvements.ipynb) | Lineage edges and prefix training (adopted), and two ideas that did not help | ~1–3 min; ~30 min per seed for the holdout (Congress 118); retraining optional |
 
 ## Running in Colab
 
