@@ -236,3 +236,7 @@ tools/baselines_notebook/tuning/r2_raw/
 
 # headless notebook-run logs
 *.run.log
+
+# results written by re-running the baselines notebook
+src/baselines_results/simple/
+src/baselines_results/rolling/
