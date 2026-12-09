@@ -1,12 +1,12 @@
-"""Helpers for the guided tour notebook colab/CS224W - 05 Graph Based Improvements.ipynb.
+"""Helpers for the guided tour notebook CS224W - 05 Graph Based Improvements.ipynb.
 
 The notebook walks through the project's improvements: lineage memory (step A of the final model), prefix
 supervision (step B), and two instructive non-wins (the GraphGym design-space search and rank-transformed
 features). This module only reads the saved results of the experiment notebooks and calls the experiment modules'
 own functions (lineage_memory, prefix_supervision, rank_map); it does not change any of them.
 
-Every number shown by the notebook is loaded from a results file under notebooks/improvements/results/ or
-notebooks/baselines_results/, or computed live by the functions below. Nothing is hard-coded.
+Every number shown by the notebook is loaded from a results file under src/improvements/results/ or
+src/baselines_results/, or computed live by the functions below. Nothing is hard-coded.
 """
 from __future__ import annotations
 
@@ -24,9 +24,9 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
-IMP = REPO / "notebooks" / "improvements"
+IMP = REPO / "src" / "improvements"
 RES = IMP / "results"
-BASE_CSV = REPO / "notebooks" / "baselines_results" / "reference_fold117_3seeds" / "results.csv"
+BASE_CSV = REPO / "src" / "baselines_results" / "reference_fold117_3seeds" / "results.csv"
 FOLD, GUARD_FOLD = 117, 116                 # fold 117: val 116, test 117; fold 116 (guard): val 115
 MAIN = {"t1": "Recall@20", "t2": "AUROC"}
 PROT = {"t1": "stream", "t2": "plain"}

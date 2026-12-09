@@ -62,7 +62,7 @@ INC_RELS = (("leg", "sponsors", "hbill"), ("leg", "cosp_orig", "hbill"), ("leg",
 N_COMMON = 256          # most frequent TF-IDF terms handled densely (exact cosine = dense part + sparse part)
 CHUNK = 512             # target bills per similarity chunk
 REPO = Path(__file__).resolve().parents[2]
-REFERENCE_DIR = REPO / "notebooks" / "baselines_results" / "reference_fold117_3seeds"
+REFERENCE_DIR = REPO / "src" / "baselines_results" / "reference_fold117_3seeds"
 assert_allowed(LIN_EDGE_ATTRS + LIN_PATH_NAMES + LIN_XB_NAMES + (LIN_REL_NAME[1],))
 
 

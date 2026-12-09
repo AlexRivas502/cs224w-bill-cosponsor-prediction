@@ -46,7 +46,7 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent  # <repo>/data_processing (secrets.ini lives here)
-DATA = HERE.parent / "data"
+DATA = HERE.parent.parent / "data"  # <repo>/data
 DEFAULT_OUT = DATA / "congress_api"
 BULK_DIR = DATA / "billstatus_bulk"
 SECRETS_FILE = HERE / "secrets.ini"

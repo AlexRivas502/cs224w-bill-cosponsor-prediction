@@ -1,10 +1,10 @@
-"""Statistics and charts of the data exploration notebook (colab/CS224W - 02 Data Exploration.ipynb).
+"""Statistics and charts of the data exploration notebook (CS224W - 02 Data Exploration.ipynb).
 
 Every chart in the notebook is one pair of functions here: a statistic (returns a DataFrame or dict computed
 from the parsed tables) and a `plot_*` function (returns a matplotlib Figure). The data comes from the
 `baselines` package (`baselines.data.load_corpus`), so labels, censoring and point-in-time definitions are the
 ones the models use. The computations are ported from the split study (tools/split_notebook/cells/) and from
-the lineage module (notebooks/improvements/lineage_memory.py).
+the lineage module (src/improvements/lineage_memory.py).
 
 Section D (what led to the improvements) only reads the training Congresses 109-115, and its title TF-IDF is
 fitted on Congresses <= 115: everything it shows could have been known without looking at validation or test.

@@ -40,7 +40,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"  # <repo>/data
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"  # <repo>/data
 BULK_DIR = DATA_DIR / "billstatus_bulk"
 API_DIR = DATA_DIR / "congress_api"
 DEFAULT_OUT = DATA_DIR / "parsed"

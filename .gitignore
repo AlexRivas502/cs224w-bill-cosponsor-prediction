@@ -235,4 +235,4 @@ tools/baselines_notebook/tuning/r2_raw/
 .ipynb_checkpoints/
 
 # headless notebook-run logs
-notebooks/improvements/*.run.log
+*.run.log

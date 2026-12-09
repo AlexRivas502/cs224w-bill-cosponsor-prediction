@@ -88,8 +88,8 @@ REPRO_TOL = 0.002                          # in-session z rerun vs cached valida
 TAB_TOL = 0.002                            # TabGBDT raw vs rank-mapped x_b (monotone invariance)
 
 REPO = Path(__file__).resolve().parents[2]
-REFERENCE_DIR = REPO / "notebooks" / "baselines_results" / "reference_fold117_3seeds"
-IMPROVEMENT_DIR = REPO / "notebooks" / "improvements" / "results"
+REFERENCE_DIR = REPO / "src" / "baselines_results" / "reference_fold117_3seeds"
+IMPROVEMENT_DIR = REPO / "src" / "improvements" / "results"
 CACHED_FILES = (REFERENCE_DIR / "results.csv", IMPROVEMENT_DIR / "lineage_memory" / "results.csv",
                 IMPROVEMENT_DIR / "coalition_cascade" / "results.csv")
 

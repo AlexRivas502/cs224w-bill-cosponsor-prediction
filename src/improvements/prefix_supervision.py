@@ -72,10 +72,10 @@ import improvements.lineage_memory as LM
 
 # --- 2.1 Constants ------------------------------------------------------------------------------------------------
 REPO = Path(__file__).resolve().parents[2]
-IMP = REPO / "notebooks" / "improvements"
+IMP = REPO / "src" / "improvements"
 OUT_DIR = IMP / "results" / "prefix_supervision"
 R2_DIR = IMP / "results" / "round2_final"
-BASE_RESULTS = REPO / "notebooks" / "baselines_results" / "reference_fold117_3seeds" / "results.csv"
+BASE_RESULTS = REPO / "src" / "baselines_results" / "reference_fold117_3seeds" / "results.csv"
 FOLD, GUARD_FOLD = 117, 116
 SEEDS = (0, 1, 2)
 PROTOCOL = "stream"
