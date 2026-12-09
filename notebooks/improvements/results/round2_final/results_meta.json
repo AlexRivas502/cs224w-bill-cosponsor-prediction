@@ -1,0 +1,270 @@
+{
+ "idea": "08 round-2 final",
+ "fold": 117,
+ "guard_fold": 116,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "extra_t2_seeds": [
+  3,
+  4
+ ],
+ "quick": false,
+ "threads": 8,
+ "d_tol": {
+  "t1": 0.005,
+  "t2": 0.01
+ },
+ "rule": "ADOPT iff d116 > D_TOL[task] AND d115 > 0 (and, for t2, the 5-seed d116 > D_TOL); PROMISING iff d116 > D_TOL but the val-115 or the 5-seed check fails; NOT BETTER otherwise; FAILED if a required run failed. d116 / d115 = mean over seeds 0-2 of (candidate - in-session reference) on val 116 / val 115, same bills. Winner = the ADOPT cell with the largest d116; cells within D_TOL of it -> fewer parameters, then the declared order (closest to the reference first). No ADOPT cell -> the reference stays.",
+ "selection_file": "SELECTION.json",
+ "selection_sha256": "608483ed50a09b766e7523d956ef5924bae920c19f840c3517a2042f9a472156",
+ "winners": {
+  "t1": "gym_t1_F1__rm",
+  "t2": null
+ },
+ "checks_in": [
+  {
+   "source": "06",
+   "check": "refit invariance (with / without the evaluation Congress)",
+   "ok": true
+  },
+  {
+   "source": "06",
+   "check": "per-column monotonicity",
+   "ok": true
+  },
+  {
+   "source": "06",
+   "check": "allowlist (FORBIDDEN_PATTERNS)",
+   "ok": true
+  },
+  {
+   "source": "06",
+   "check": "perturbation pair_mlp__rm t1 (val 116)",
+   "ok": true
+  },
+  {
+   "source": "06",
+   "check": "perturbation pair_mlp__rm t2 (val 116)",
+   "ok": true
+  },
+  {
+   "source": "07",
+   "check": "perturbation gym_ref t1 (val 116)",
+   "ok": true
+  },
+  {
+   "source": "07",
+   "check": "perturbation gym_f1 t1 (val 116)",
+   "ok": true
+  },
+  {
+   "source": "07",
+   "check": "perturbation gym_ref t2 (val 116)",
+   "ok": true
+  },
+  {
+   "source": "07",
+   "check": "perturbation gym_f1 t2 (val 116)",
+   "ok": true
+  }
+ ],
+ "checks_08": {
+  "perturbation t1:gym_t1_F1__rm": {
+   "check": "perturbation",
+   "cell": "gym_t1_F1__rm",
+   "task": "t1",
+   "protocol": "stream",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  },
+  "perturbation t2:gym_t2_F1__rm": {
+   "check": "perturbation",
+   "cell": "gym_t2_F1__rm",
+   "task": "t2",
+   "protocol": "plain",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  }
+ },
+ "reproduction_val": [
+  {
+   "task": "t1",
+   "reference": "lineage_g3__z",
+   "role": "val",
+   "seed": 0,
+   "session": 0.4119317671454744,
+   "cached": 0.411931767145474,
+   "diff": 3.885780586188048e-16,
+   "n_eval": 5391,
+   "n_eval_cached": 5391,
+   "source": "06",
+   "flag": ""
+  },
+  {
+   "task": "t1",
+   "reference": "lineage_g3__z",
+   "role": "val",
+   "seed": 1,
+   "session": 0.4141765829347585,
+   "cached": 0.41417658293475795,
+   "diff": 5.551115123125783e-16,
+   "n_eval": 5391,
+   "n_eval_cached": 5391,
+   "source": "06",
+   "flag": ""
+  },
+  {
+   "task": "t1",
+   "reference": "lineage_g3__z",
+   "role": "val",
+   "seed": 2,
+   "session": 0.4131665647353377,
+   "cached": 0.413166564735337,
+   "diff": 6.661338147750939e-16,
+   "n_eval": 5391,
+   "n_eval_cached": 5391,
+   "source": "06",
+   "flag": ""
+  },
+  {
+   "task": "t2",
+   "reference": "rgcn__z",
+   "role": "val",
+   "seed": 0,
+   "session": 0.7958708175734652,
+   "cached": 0.7958708175734652,
+   "diff": 0.0,
+   "n_eval": 11866,
+   "n_eval_cached": 11866,
+   "source": "06",
+   "flag": ""
+  },
+  {
+   "task": "t2",
+   "reference": "rgcn__z",
+   "role": "val",
+   "seed": 1,
+   "session": 0.8102198249815358,
+   "cached": 0.8102198249815358,
+   "diff": 0.0,
+   "n_eval": 11866,
+   "n_eval_cached": 11866,
+   "source": "06",
+   "flag": ""
+  },
+  {
+   "task": "t2",
+   "reference": "rgcn__z",
+   "role": "val",
+   "seed": 2,
+   "session": 0.8067585774714084,
+   "cached": 0.8067585774714084,
+   "diff": 0.0,
+   "n_eval": 11866,
+   "n_eval_cached": 11866,
+   "source": "06",
+   "flag": ""
+  }
+ ],
+ "reproduction_test": [
+  {
+   "task": "t1",
+   "reference": "lineage_g3__z",
+   "role": "test",
+   "seed": 0,
+   "session": 0.4531689440489652,
+   "cached": 0.4531689440489655,
+   "diff": -3.3306690738754696e-16,
+   "n_eval": 5101,
+   "n_eval_cached": 5101,
+   "source": "session",
+   "flag": ""
+  },
+  {
+   "task": "t1",
+   "reference": "lineage_g3__z",
+   "role": "test",
+   "seed": 1,
+   "session": 0.4566338625250316,
+   "cached": 0.4566338625250315,
+   "diff": 5.551115123125783e-17,
+   "n_eval": 5101,
+   "n_eval_cached": 5101,
+   "source": "session",
+   "flag": ""
+  },
+  {
+   "task": "t1",
+   "reference": "lineage_g3__z",
+   "role": "test",
+   "seed": 2,
+   "session": 0.4506677686613795,
+   "cached": 0.4506677686613803,
+   "diff": -8.326672684688674e-16,
+   "n_eval": 5101,
+   "n_eval_cached": 5101,
+   "source": "session",
+   "flag": ""
+  },
+  {
+   "task": "t2",
+   "reference": "rgcn__z",
+   "role": "test",
+   "seed": 0,
+   "session": 0.8087940239123812,
+   "cached": 0.8087940239123812,
+   "diff": 0.0,
+   "n_eval": 12953,
+   "n_eval_cached": 12953,
+   "source": "session",
+   "flag": ""
+  },
+  {
+   "task": "t2",
+   "reference": "rgcn__z",
+   "role": "test",
+   "seed": 1,
+   "session": 0.8077114025064617,
+   "cached": 0.8077114025064617,
+   "diff": 0.0,
+   "n_eval": 12953,
+   "n_eval_cached": 12953,
+   "source": "session",
+   "flag": ""
+  },
+  {
+   "task": "t2",
+   "reference": "rgcn__z",
+   "role": "test",
+   "seed": 2,
+   "session": 0.81202934010941,
+   "cached": 0.81202934010941,
+   "diff": 0.0,
+   "n_eval": 12953,
+   "n_eval_cached": 12953,
+   "source": "session",
+   "flag": ""
+  }
+ ],
+ "locked_118": false,
+ "minutes": 182.7,
+ "test_suite": {
+  "returncode": 1,
+  "tail": "/Users/alex_rivas/.cache/uv/builds-v0/.tmpSTqiwC/bin/python: No module named pytest",
+  "seconds": 0,
+  "available": false
+ }
+}

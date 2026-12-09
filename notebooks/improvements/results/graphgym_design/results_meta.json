@@ -1,0 +1,192 @@
+{
+ "seeds": [
+  100
+ ],
+ "fold": 117,
+ "val": 116,
+ "quick": false,
+ "threads": 8,
+ "search_tasks": [
+  "t2",
+  "t1"
+ ],
+ "report_tasks": [
+  "t1",
+  "t2"
+ ],
+ "plan_seeds": {
+  "t1": 2027,
+  "t2": 2026
+ },
+ "n_base": {
+  "t1": 5,
+  "t2": 6
+ },
+ "complete_bases": {
+  "t1": 2,
+  "t2": 2
+ },
+ "search_summary": [
+  {
+   "task": "t2",
+   "bases_planned": 6,
+   "bases_complete": 2,
+   "runs_planned": 120,
+   "runs_new_this_session": 20,
+   "ok": 40,
+   "failed": 0,
+   "infeasible": 0,
+   "cut_at_base": 2,
+   "minutes_elapsed": 175.1
+  },
+  {
+   "task": "t1",
+   "bases_planned": 5,
+   "bases_complete": 2,
+   "runs_planned": 100,
+   "runs_new_this_session": 24,
+   "ok": 40,
+   "failed": 0,
+   "infeasible": 0,
+   "cut_at_base": 2,
+   "minutes_elapsed": 175.1
+  }
+ ],
+ "epochs_flag": [
+  {
+   "task": "t1",
+   "runs_ok": 40,
+   "share_E_star_eq_max": 0.075,
+   "flag": false
+  },
+  {
+   "task": "t2",
+   "runs_ok": 40,
+   "share_E_star_eq_max": 0.025,
+   "flag": false
+  }
+ ],
+ "failures": [],
+ "memory_probe": {
+  "task": "t1",
+  "congress": 112,
+  "design": {
+   "norm": "batch",
+   "dropout": 0.3,
+   "act": "prelu",
+   "aggr": "sum",
+   "layers": 4,
+   "pre": 3,
+   "post": 3,
+   "conn": "skip-cat",
+   "lr": 0.003
+  },
+  "d": 48,
+  "params": 552515,
+  "ref_params": 685914,
+  "rss_before_gb": 0.940818432,
+  "peak_gb": 2.162180096,
+  "delta_gb": 1.221361664,
+  "step_seconds": 0.9066290855407715,
+  "proxy_units": 590749776.0,
+  "bytes_per_unit": 2.0674771512736045,
+  "limit_gb": 16.0,
+  "safety": 1.25,
+  "total_ram_gb": 25.769803776,
+  "loss": 5.457147121429443,
+  "rss_source": "psutil",
+  "est_peak_gb_heaviest": 2.4675205119999997
+ },
+ "reference_params": {
+  "t1": 685914,
+  "t2": 685690
+ },
+ "finalists_file": "/Users/alex_rivas/Documents/Stanford/CS224W/Final Project/cs224w-bill-cosponsor-prediction/notebooks/improvements/results/graphgym_design/finalists.json",
+ "perturbation": [
+  {
+   "task": "t1",
+   "model": "gym_ref",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  },
+  {
+   "task": "t1",
+   "model": "gym_f1",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  },
+  {
+   "task": "t2",
+   "model": "gym_ref",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  },
+  {
+   "task": "t2",
+   "model": "gym_f1",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  }
+ ],
+ "control_fits": [
+  {
+   "task": "t1",
+   "name": "gym_ref",
+   "d": 128,
+   "params": 685955,
+   "val_seed100": 0.41450710203458346,
+   "best_epoch": 14,
+   "wall_s": 107
+  },
+  {
+   "task": "t1",
+   "name": "gym_f1",
+   "d": 80,
+   "params": 665715,
+   "val_seed100": 0.41936723357709416,
+   "best_epoch": 12,
+   "wall_s": 165
+  },
+  {
+   "task": "t2",
+   "name": "gym_ref",
+   "d": 128,
+   "params": 685690,
+   "val_seed100": 0.8049646158322329,
+   "best_epoch": 8,
+   "wall_s": 78
+  },
+  {
+   "task": "t2",
+   "name": "gym_f1",
+   "d": 80,
+   "params": 579946,
+   "val_seed100": 0.8100049685548667,
+   "best_epoch": 8,
+   "wall_s": 131
+  }
+ ],
+ "depth_probe": [],
+ "minutes": 183.4,
+ "note": "validation only (fit 109-115, val 116, seed 100); screened values are not results"
+}

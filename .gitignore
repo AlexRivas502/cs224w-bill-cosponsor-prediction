@@ -233,3 +233,6 @@ tools/baselines_notebook/tuning/r2_raw/
 # OS / editor / notebook junk
 .DS_Store
 .ipynb_checkpoints/
+
+# headless notebook-run logs
+notebooks/improvements/*.run.log

@@ -1,0 +1,10 @@
+{
+ "check": "mode 'z' == unpatched (quick PairMLP t1, seed 0, threads 1)",
+ "scores_equal": true,
+ "weights_equal": true,
+ "val_curve": [
+  0.49018198688307596,
+  0.4968448529632679
+ ],
+ "ok": true
+}

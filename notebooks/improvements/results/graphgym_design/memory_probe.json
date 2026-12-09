@@ -1,0 +1,51 @@
+{
+ "task": "t1",
+ "congress": 112,
+ "design": {
+  "norm": "batch",
+  "dropout": 0.3,
+  "act": "prelu",
+  "aggr": "sum",
+  "layers": 4,
+  "pre": 3,
+  "post": 3,
+  "conn": "skip-cat",
+  "lr": 0.003
+ },
+ "d": 48,
+ "params": 552515,
+ "ref_params": 685914,
+ "rss_before_gb": 0.940818432,
+ "peak_gb": 2.162180096,
+ "delta_gb": 1.221361664,
+ "step_seconds": 0.9066290855407715,
+ "proxy_units": 590749776.0,
+ "bytes_per_unit": 2.0674771512736045,
+ "graph_stats": {
+  "nodes": {
+   "leg": 1452,
+   "hbill": 40781,
+   "comm": 41,
+   "tbill": 10612
+  },
+  "edges": {
+   "leg|sponsors|hbill": 40777,
+   "leg|cosp_orig|hbill": 196841,
+   "leg|cosp_later|hbill": 338526,
+   "hbill|referred|comm": 47896,
+   "hbill|rev_sponsors|leg": 40777,
+   "hbill|rev_cosp_orig|leg": 196841,
+   "hbill|rev_cosp_later|leg": 338526,
+   "comm|rev_referred|hbill": 47896,
+   "leg|sponsors_t|tbill": 10612,
+   "leg|cosp_t|tbill": 36960,
+   "comm|referred_t|tbill": 12755
+  }
+ },
+ "limit_gb": 16.0,
+ "safety": 1.25,
+ "total_ram_gb": 25.769803776,
+ "loss": 5.457147121429443,
+ "rss_source": "psutil",
+ "est_peak_gb_heaviest": 2.4675205119999997
+}

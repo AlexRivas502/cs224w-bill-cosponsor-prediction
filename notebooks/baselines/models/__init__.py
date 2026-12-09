@@ -20,7 +20,9 @@ DISPLAY = {"pair_mlp": "PairMLP", "hetero_sage": "G1 HeteroSAGE", "rgcn": "G2 R-
 def model_class(name: str):
     """The model class registered under `name` (ImportError / AttributeError if not implemented yet)."""
     mod, cls = REGISTRY[name]
-    return getattr(importlib.import_module(f"{__name__}.{mod}"), cls)
+    # a dotted module path (e.g. "improvements.my_idea") is imported as is, so experiments outside this
+    # package can register models at runtime without editing it
+    return getattr(importlib.import_module(mod if "." in mod else f"{__name__}.{mod}"), cls)
 
 
 def available_models() -> list[str]:

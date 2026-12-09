@@ -1,0 +1,891 @@
+{
+ "rm|fit 109-110-111-112-113-114-115|cong 109-110-111-112-113-114-115-116|full": {
+  "mode": "rm",
+  "fit_congresses": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "congresses": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116
+  ],
+  "indicator_from": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "quick": false,
+  "t0": 0,
+  "H": 3,
+  "node": {
+   "leg": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 10164,
+    "n_sample": 10164,
+    "classes": {
+     "binary": [
+      "party_D",
+      "party_R",
+      "party_other",
+      "caucus_D",
+      "caucus_R",
+      "caucus_other",
+      "chamber_house",
+      "chamber_senate",
+      "chamber_none",
+      "hist_depth_1",
+      "hist_depth_2",
+      "hist_depth_3",
+      "delegate",
+      "in_office",
+      "in_majority",
+      "new_member"
+     ],
+     "rank": [
+      "tenure_win",
+      "log_sponsored_pc",
+      "log_cosponsored_pc",
+      "cross_share_eb",
+      "sponsor_eb_rate"
+     ]
+    },
+    "indicators": [
+     "tenure_win",
+     "log_sponsored_pc",
+     "log_cosponsored_pc"
+    ],
+    "indicator_zero_share": [
+     0.5319,
+     0.5354,
+     0.5325
+    ],
+    "out_dim": 24
+   },
+   "hbill": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 224578,
+    "n_sample": 200000,
+    "classes": {
+     "binary": [
+      "btype_hr",
+      "btype_s",
+      "btype_hjres",
+      "btype_sjres",
+      "btype_hres",
+      "btype_sres",
+      "btype_hconres",
+      "btype_sconres",
+      "is_senate",
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "sponsor_majority",
+      "adv_label",
+      "adv_censored",
+      "not_law_capable"
+     ],
+     "rank": [
+      "log_cosp_final",
+      "cross_cosp_share"
+     ],
+     "title_z": [
+      "64 title_* columns"
+     ]
+    },
+    "indicators": [
+     "log_cosp_final",
+     "cross_cosp_share"
+    ],
+    "indicator_zero_share": [
+     0.3012,
+     0.5736
+    ],
+    "out_dim": 84
+   },
+   "comm": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 287,
+    "n_sample": 287,
+    "classes": {
+     "binary": [
+      "is_senate",
+      "is_unk"
+     ],
+     "rank": [
+      "log_referrals_pc",
+      "comm_eb_rate"
+     ]
+    },
+    "indicators": [],
+    "indicator_zero_share": [],
+    "out_dim": 4
+   },
+   "tbill": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 74023,
+    "n_sample": 74023,
+    "classes": {
+     "binary": [
+      "btype_hr",
+      "btype_s",
+      "btype_hjres",
+      "btype_sjres",
+      "is_senate",
+      "by_request",
+      "second_session",
+      "hist_depth_1",
+      "hist_depth_2",
+      "hist_depth_3",
+      "sp_majority",
+      "sp_new",
+      "has_cosp_t0",
+      "has_referral_t0"
+     ],
+     "rank": [
+      "day_of_congress",
+      "sp_tenure_win",
+      "sp_eb_rate",
+      "sp_log_sponsored_pc",
+      "log_cosp_t0",
+      "cosp_t0_cross_share",
+      "cosp_t0_majority_share",
+      "n_referral_comms_t0",
+      "ref_comm_eb_max",
+      "ref_comm_eb_mean"
+     ],
+     "title_z": [
+      "64 title_* columns"
+     ]
+    },
+    "indicators": [
+     "log_cosp_t0",
+     "cosp_t0_cross_share",
+     "cosp_t0_majority_share"
+    ],
+    "indicator_zero_share": [
+     0.4122,
+     0.6723,
+     0.6203
+    ],
+    "out_dim": 91
+   }
+  },
+  "phi": {
+   "fitted_on": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+   ],
+   "n_rows": 2000000,
+   "n_sample": 2000000,
+   "classes": {
+    "rank": [
+     "sh_w",
+     "recip_w",
+     "pop_w",
+     "rw1_w",
+     "rw2_w",
+     "cosup_sum",
+     "cosup_max",
+     "sh_st",
+     "pop_st",
+     "recip_st",
+     "act30_st",
+     "rw1_st",
+     "rw2_st",
+     "cosup_st"
+    ],
+    "binary": [
+     "same_caucus",
+     "same_state",
+     "same_both",
+     "cand_majority",
+     "cand_new",
+     "cand_delegate",
+     "hist_depth_2",
+     "hist_depth_3"
+    ]
+   },
+   "indicators": [],
+   "indicator_zero_share": [],
+   "out_dim": 22
+  }
+ },
+ "rm_noind|fit 109-110-111-112-113-114-115|cong 109-110-111-112-113-114-115-116|full": {
+  "mode": "rm_noind",
+  "fit_congresses": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "congresses": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116
+  ],
+  "indicator_from": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "quick": false,
+  "t0": 0,
+  "H": 3,
+  "node": {
+   "leg": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 10164,
+    "n_sample": 10164,
+    "classes": {
+     "binary": [
+      "party_D",
+      "party_R",
+      "party_other",
+      "caucus_D",
+      "caucus_R",
+      "caucus_other",
+      "chamber_house",
+      "chamber_senate",
+      "chamber_none",
+      "hist_depth_1",
+      "hist_depth_2",
+      "hist_depth_3",
+      "delegate",
+      "in_office",
+      "in_majority",
+      "new_member"
+     ],
+     "rank": [
+      "tenure_win",
+      "log_sponsored_pc",
+      "log_cosponsored_pc",
+      "cross_share_eb",
+      "sponsor_eb_rate"
+     ]
+    },
+    "indicators": [],
+    "indicator_zero_share": [],
+    "out_dim": 21
+   },
+   "hbill": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 224578,
+    "n_sample": 200000,
+    "classes": {
+     "binary": [
+      "btype_hr",
+      "btype_s",
+      "btype_hjres",
+      "btype_sjres",
+      "btype_hres",
+      "btype_sres",
+      "btype_hconres",
+      "btype_sconres",
+      "is_senate",
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "sponsor_majority",
+      "adv_label",
+      "adv_censored",
+      "not_law_capable"
+     ],
+     "rank": [
+      "log_cosp_final",
+      "cross_cosp_share"
+     ],
+     "title_z": [
+      "64 title_* columns"
+     ]
+    },
+    "indicators": [],
+    "indicator_zero_share": [],
+    "out_dim": 82
+   },
+   "comm": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 287,
+    "n_sample": 287,
+    "classes": {
+     "binary": [
+      "is_senate",
+      "is_unk"
+     ],
+     "rank": [
+      "log_referrals_pc",
+      "comm_eb_rate"
+     ]
+    },
+    "indicators": [],
+    "indicator_zero_share": [],
+    "out_dim": 4
+   },
+   "tbill": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 74023,
+    "n_sample": 74023,
+    "classes": {
+     "binary": [
+      "btype_hr",
+      "btype_s",
+      "btype_hjres",
+      "btype_sjres",
+      "is_senate",
+      "by_request",
+      "second_session",
+      "hist_depth_1",
+      "hist_depth_2",
+      "hist_depth_3",
+      "sp_majority",
+      "sp_new",
+      "has_cosp_t0",
+      "has_referral_t0"
+     ],
+     "rank": [
+      "day_of_congress",
+      "sp_tenure_win",
+      "sp_eb_rate",
+      "sp_log_sponsored_pc",
+      "log_cosp_t0",
+      "cosp_t0_cross_share",
+      "cosp_t0_majority_share",
+      "n_referral_comms_t0",
+      "ref_comm_eb_max",
+      "ref_comm_eb_mean"
+     ],
+     "title_z": [
+      "64 title_* columns"
+     ]
+    },
+    "indicators": [],
+    "indicator_zero_share": [],
+    "out_dim": 88
+   }
+  },
+  "phi": {
+   "fitted_on": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+   ],
+   "n_rows": 2000000,
+   "n_sample": 2000000,
+   "classes": {
+    "rank": [
+     "sh_w",
+     "recip_w",
+     "pop_w",
+     "rw1_w",
+     "rw2_w",
+     "cosup_sum",
+     "cosup_max",
+     "sh_st",
+     "pop_st",
+     "recip_st",
+     "act30_st",
+     "rw1_st",
+     "rw2_st",
+     "cosup_st"
+    ],
+    "binary": [
+     "same_caucus",
+     "same_state",
+     "same_both",
+     "cand_majority",
+     "cand_new",
+     "cand_delegate",
+     "hist_depth_2",
+     "hist_depth_3"
+    ]
+   },
+   "indicators": [],
+   "indicator_zero_share": [],
+   "out_dim": 22
+  }
+ },
+ "rm_title|fit 109-110-111-112-113-114-115|cong 109-110-111-112-113-114-115-116|full": {
+  "mode": "rm_title",
+  "fit_congresses": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "congresses": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116
+  ],
+  "indicator_from": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "quick": false,
+  "t0": 0,
+  "H": 3,
+  "node": {
+   "leg": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 10164,
+    "n_sample": 10164,
+    "classes": {
+     "binary": [
+      "party_D",
+      "party_R",
+      "party_other",
+      "caucus_D",
+      "caucus_R",
+      "caucus_other",
+      "chamber_house",
+      "chamber_senate",
+      "chamber_none",
+      "hist_depth_1",
+      "hist_depth_2",
+      "hist_depth_3",
+      "delegate",
+      "in_office",
+      "in_majority",
+      "new_member"
+     ],
+     "rank": [
+      "tenure_win",
+      "log_sponsored_pc",
+      "log_cosponsored_pc",
+      "cross_share_eb",
+      "sponsor_eb_rate"
+     ]
+    },
+    "indicators": [
+     "tenure_win",
+     "log_sponsored_pc",
+     "log_cosponsored_pc"
+    ],
+    "indicator_zero_share": [
+     0.5319,
+     0.5354,
+     0.5325
+    ],
+    "out_dim": 24
+   },
+   "hbill": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 224578,
+    "n_sample": 200000,
+    "classes": {
+     "binary": [
+      "btype_hr",
+      "btype_s",
+      "btype_hjres",
+      "btype_sjres",
+      "btype_hres",
+      "btype_sres",
+      "btype_hconres",
+      "btype_sconres",
+      "is_senate",
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "sponsor_majority",
+      "adv_label",
+      "adv_censored",
+      "not_law_capable"
+     ],
+     "rank": [
+      "log_cosp_final",
+      "cross_cosp_share",
+      "title_0",
+      "title_1",
+      "title_2",
+      "title_3",
+      "title_4",
+      "title_5",
+      "title_6",
+      "title_7",
+      "title_8",
+      "title_9",
+      "title_10",
+      "title_11",
+      "title_12",
+      "title_13",
+      "title_14",
+      "title_15",
+      "title_16",
+      "title_17",
+      "title_18",
+      "title_19",
+      "title_20",
+      "title_21",
+      "title_22",
+      "title_23",
+      "title_24",
+      "title_25",
+      "title_26",
+      "title_27",
+      "title_28",
+      "title_29",
+      "title_30",
+      "title_31",
+      "title_32",
+      "title_33",
+      "title_34",
+      "title_35",
+      "title_36",
+      "title_37",
+      "title_38",
+      "title_39",
+      "title_40",
+      "title_41",
+      "title_42",
+      "title_43",
+      "title_44",
+      "title_45",
+      "title_46",
+      "title_47",
+      "title_48",
+      "title_49",
+      "title_50",
+      "title_51",
+      "title_52",
+      "title_53",
+      "title_54",
+      "title_55",
+      "title_56",
+      "title_57",
+      "title_58",
+      "title_59",
+      "title_60",
+      "title_61",
+      "title_62",
+      "title_63"
+     ]
+    },
+    "indicators": [
+     "log_cosp_final",
+     "cross_cosp_share"
+    ],
+    "indicator_zero_share": [
+     0.3012,
+     0.5736
+    ],
+    "out_dim": 84
+   },
+   "comm": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 287,
+    "n_sample": 287,
+    "classes": {
+     "binary": [
+      "is_senate",
+      "is_unk"
+     ],
+     "rank": [
+      "log_referrals_pc",
+      "comm_eb_rate"
+     ]
+    },
+    "indicators": [],
+    "indicator_zero_share": [],
+    "out_dim": 4
+   },
+   "tbill": {
+    "fitted_on": [
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115
+    ],
+    "n_rows": 74023,
+    "n_sample": 74023,
+    "classes": {
+     "binary": [
+      "btype_hr",
+      "btype_s",
+      "btype_hjres",
+      "btype_sjres",
+      "is_senate",
+      "by_request",
+      "second_session",
+      "hist_depth_1",
+      "hist_depth_2",
+      "hist_depth_3",
+      "sp_majority",
+      "sp_new",
+      "has_cosp_t0",
+      "has_referral_t0"
+     ],
+     "rank": [
+      "day_of_congress",
+      "sp_tenure_win",
+      "sp_eb_rate",
+      "sp_log_sponsored_pc",
+      "log_cosp_t0",
+      "cosp_t0_cross_share",
+      "cosp_t0_majority_share",
+      "n_referral_comms_t0",
+      "ref_comm_eb_max",
+      "ref_comm_eb_mean",
+      "title_0",
+      "title_1",
+      "title_2",
+      "title_3",
+      "title_4",
+      "title_5",
+      "title_6",
+      "title_7",
+      "title_8",
+      "title_9",
+      "title_10",
+      "title_11",
+      "title_12",
+      "title_13",
+      "title_14",
+      "title_15",
+      "title_16",
+      "title_17",
+      "title_18",
+      "title_19",
+      "title_20",
+      "title_21",
+      "title_22",
+      "title_23",
+      "title_24",
+      "title_25",
+      "title_26",
+      "title_27",
+      "title_28",
+      "title_29",
+      "title_30",
+      "title_31",
+      "title_32",
+      "title_33",
+      "title_34",
+      "title_35",
+      "title_36",
+      "title_37",
+      "title_38",
+      "title_39",
+      "title_40",
+      "title_41",
+      "title_42",
+      "title_43",
+      "title_44",
+      "title_45",
+      "title_46",
+      "title_47",
+      "title_48",
+      "title_49",
+      "title_50",
+      "title_51",
+      "title_52",
+      "title_53",
+      "title_54",
+      "title_55",
+      "title_56",
+      "title_57",
+      "title_58",
+      "title_59",
+      "title_60",
+      "title_61",
+      "title_62",
+      "title_63"
+     ]
+    },
+    "indicators": [
+     "log_cosp_t0",
+     "cosp_t0_cross_share",
+     "cosp_t0_majority_share"
+    ],
+    "indicator_zero_share": [
+     0.4122,
+     0.6723,
+     0.6203
+    ],
+    "out_dim": 91
+   }
+  },
+  "phi": {
+   "fitted_on": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+   ],
+   "n_rows": 2000000,
+   "n_sample": 2000000,
+   "classes": {
+    "rank": [
+     "sh_w",
+     "recip_w",
+     "pop_w",
+     "rw1_w",
+     "rw2_w",
+     "cosup_sum",
+     "cosup_max",
+     "sh_st",
+     "pop_st",
+     "recip_st",
+     "act30_st",
+     "rw1_st",
+     "rw2_st",
+     "cosup_st"
+    ],
+    "binary": [
+     "same_caucus",
+     "same_state",
+     "same_both",
+     "cand_majority",
+     "cand_new",
+     "cand_delegate",
+     "hist_depth_2",
+     "hist_depth_3"
+    ]
+   },
+   "indicators": [],
+   "indicator_zero_share": [],
+   "out_dim": 22
+  }
+ }
+}

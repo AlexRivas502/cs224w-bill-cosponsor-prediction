@@ -1,0 +1,482 @@
+{
+ "declared": "bc44e79a6dde0d055164732acb27e6aea80cae0c36651b3653d7afe4f1acefd4",
+ "selection": {
+  "rule": "ADOPT iff d116 > D_TOL and d115 > D_TOL, where dXXX = mean over seeds 0-2 of the seed-paired difference (variant - lineage_g3) in Recall@20 on val XXX, on identical bills (lineage_g3 = the in-session reference). NOT ADOPTED (val 115) if only d116 passes; NOT ADOPTED (val 116) if only d115 passes; NOT BETTER if neither passes; FAILED if a required run is missing or failed. Winner = the ADOPT candidate with the largest d116; if both ADOPT and are within D_TOL of each other, the declared order wins (pfx_d4_bal). No ADOPT -> lineage_g3 stays. Test 117 is reported, never used.",
+  "d_tol": 0.005,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "reference_source": "session",
+  "decisions": {
+   "pfx_d4_bal": "ADOPT",
+   "pfx_d4": "ADOPT"
+  },
+  "d116": {
+   "pfx_d4_bal": 0.00611974973822027,
+   "pfx_d4": 0.006049017165264181
+  },
+  "d115": {
+   "pfx_d4_bal": 0.011057864209693366,
+   "pfx_d4": 0.0090583903193824
+  },
+  "winner": "pfx_d4_bal",
+  "val_sha256": "0f1610a41e3ed807cd98a836b0fa0d8e08aff52e2d8666bda8e923566b85d7a1",
+  "written": "2026-12-05 11:46:59"
+ },
+ "reference_source": "session",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "quick": false,
+ "threads": 8,
+ "budget": {
+  "cap_min": 120,
+  "skipped": [],
+  "stopped": false
+ },
+ "schedule": "step_matched",
+ "checks": {
+  "prefix_port": {
+   "check": "prefix_port",
+   "t": [
+    0,
+    7
+   ],
+   "rows": 128791,
+   "ok": true
+  },
+  "prefix|fit 109-115|t7|v1": {
+   "check": "prefix_examples",
+   "fit": "109-115",
+   "t": 7,
+   "congresses": 7,
+   "blocks": 14,
+   "bills": 21837,
+   "positives": 144695,
+   "seen_excluded": 237673,
+   "stream_rows_checked": 64,
+   "ok": true
+  },
+  "prefix|fit 109-115|t14|v1": {
+   "check": "prefix_examples",
+   "fit": "109-115",
+   "t": 14,
+   "congresses": 7,
+   "blocks": 14,
+   "bills": 19959,
+   "positives": 122709,
+   "seen_excluded": 250811,
+   "stream_rows_checked": 64,
+   "ok": true
+  },
+  "prefix|fit 109-115|t30|v1": {
+   "check": "prefix_examples",
+   "fit": "109-115",
+   "t": 30,
+   "congresses": 7,
+   "blocks": 14,
+   "bills": 17376,
+   "positives": 90729,
+   "seen_excluded": 275013,
+   "stream_rows_checked": 64,
+   "ok": true
+  },
+  "truncation": {
+   "items": [
+    {
+     "check": "truncation",
+     "k": 115,
+     "t": 7,
+     "days": [
+      17238
+     ],
+     "bills": 5,
+     "ok": true
+    },
+    {
+     "check": "truncation",
+     "k": 115,
+     "t": 14,
+     "days": [
+      17245
+     ],
+     "bills": 5,
+     "ok": true
+    },
+    {
+     "check": "truncation",
+     "k": 115,
+     "t": 30,
+     "days": [
+      17261
+     ],
+     "bills": 6,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "perturbation_eval": {
+   "check": "perturbation_eval",
+   "model": "pfx_d4_bal",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  },
+  "perturbation_prefix": {
+   "check": "prefix_perturbation",
+   "k": 115,
+   "t": 14,
+   "day": 17245,
+   "bills": 5,
+   "ok": true
+  },
+  "prefix|fit 109-114|t7|v1": {
+   "check": "prefix_examples",
+   "fit": "109-114",
+   "t": 7,
+   "congresses": 6,
+   "blocks": 12,
+   "bills": 18366,
+   "positives": 124890,
+   "seen_excluded": 198482,
+   "stream_rows_checked": 64,
+   "ok": true
+  },
+  "prefix|fit 109-114|t14|v1": {
+   "check": "prefix_examples",
+   "fit": "109-114",
+   "t": 14,
+   "congresses": 6,
+   "blocks": 12,
+   "bills": 16813,
+   "positives": 106125,
+   "seen_excluded": 210495,
+   "stream_rows_checked": 64,
+   "ok": true
+  },
+  "prefix|fit 109-114|t30|v1": {
+   "check": "prefix_examples",
+   "fit": "109-114",
+   "t": 30,
+   "congresses": 6,
+   "blocks": 12,
+   "bills": 14790,
+   "positives": 78293,
+   "seen_excluded": 234129,
+   "stream_rows_checked": 64,
+   "ok": true
+  },
+  "prefix|fit 109-116|t7|v1": {
+   "check": "prefix_examples",
+   "fit": "109-116",
+   "t": 7,
+   "congresses": 8,
+   "blocks": 16,
+   "bills": 26420,
+   "positives": 173002,
+   "seen_excluded": 290429,
+   "stream_rows_checked": 64,
+   "ok": true
+  },
+  "prefix|fit 109-116|t14|v1": {
+   "check": "prefix_examples",
+   "fit": "109-116",
+   "t": 14,
+   "congresses": 8,
+   "blocks": 16,
+   "bills": 24078,
+   "positives": 146583,
+   "seen_excluded": 305886,
+   "stream_rows_checked": 64,
+   "ok": true
+  },
+  "prefix|fit 109-116|t30|v1": {
+   "check": "prefix_examples",
+   "fit": "109-116",
+   "t": 30,
+   "congresses": 8,
+   "blocks": 16,
+   "bills": 20854,
+   "positives": 107404,
+   "seen_excluded": 333519,
+   "stream_rows_checked": 64,
+   "ok": true
+  }
+ },
+ "weights": {
+  "pfx_d0 117 val s0": {
+   "0": 1.0
+  },
+  "pfx_d4_bal 117 val s0": {
+   "0": 1.6721870047543579,
+   "7": 0.6442582161774357,
+   "14": 0.7048783339178649,
+   "30": 0.8096608348680171
+  },
+  "pfx_d4_bal 117 val s1": {
+   "0": 1.6721870047543579,
+   "7": 0.6442582161774357,
+   "14": 0.7048783339178649,
+   "30": 0.8096608348680171
+  },
+  "pfx_d4_bal 117 val s2": {
+   "0": 1.6721870047543579,
+   "7": 0.6442582161774357,
+   "14": 0.7048783339178649,
+   "30": 0.8096608348680171
+  },
+  "pfx_d4 117 val s0": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d4 117 val s1": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d4 117 val s2": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d4_bal 116 val s0": {
+   "0": 1.6802957294028722,
+   "7": 0.6455497477222404,
+   "14": 0.7051785324847836,
+   "30": 0.8016339869281045
+  },
+  "pfx_d4_bal 116 val s1": {
+   "0": 1.6802957294028722,
+   "7": 0.6455497477222404,
+   "14": 0.7051785324847836,
+   "30": 0.8016339869281045
+  },
+  "pfx_d4_bal 116 val s2": {
+   "0": 1.6802957294028722,
+   "7": 0.6455497477222404,
+   "14": 0.7051785324847836,
+   "30": 0.8016339869281045
+  },
+  "pfx_d4 116 val s0": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d4 116 val s1": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d4 116 val s2": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d4_bal 117 test s0": {
+   "0": 1.66470242564722,
+   "7": 0.6433446883673983,
+   "14": 0.705921034415926,
+   "30": 0.815055464978741
+  },
+  "pfx_d4_bal 117 test s1": {
+   "0": 1.66470242564722,
+   "7": 0.6433446883673983,
+   "14": 0.705921034415926,
+   "30": 0.815055464978741
+  },
+  "pfx_d4_bal 117 test s2": {
+   "0": 1.66470242564722,
+   "7": 0.6433446883673983,
+   "14": 0.705921034415926,
+   "30": 0.815055464978741
+  },
+  "pfx_d4 117 test s0": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d4 117 test s1": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d4 117 test s2": {
+   "0": 1.0,
+   "7": 1.0,
+   "14": 1.0,
+   "30": 1.0
+  },
+  "pfx_d7 117 val s0": {
+   "0": 1.0,
+   "7": 1.0
+  },
+  "pfx_d7 117 val s1": {
+   "0": 1.0,
+   "7": 1.0
+  },
+  "pfx_d7 117 val s2": {
+   "0": 1.0,
+   "7": 1.0
+  },
+  "pfx_only7 117 val s0": {
+   "7": 1.0
+  },
+  "pfx_only7 117 val s1": {
+   "7": 1.0
+  },
+  "pfx_only7 117 val s2": {
+   "7": 1.0
+  }
+ },
+ "n_examples": {
+  "pfx_d0 117 val": {
+   "0": 25240
+  },
+  "pfx_d4_bal 117 val": {
+   "0": 25240,
+   "7": 21837,
+   "14": 19959,
+   "30": 17376
+  },
+  "pfx_d4 117 val": {
+   "0": 25240,
+   "7": 21837,
+   "14": 19959,
+   "30": 17376
+  },
+  "pfx_d4_bal 116 val": {
+   "0": 21168,
+   "7": 18366,
+   "14": 16813,
+   "30": 14790
+  },
+  "pfx_d4 116 val": {
+   "0": 21168,
+   "7": 18366,
+   "14": 16813,
+   "30": 14790
+  },
+  "pfx_d4_bal 117 test": {
+   "0": 30631,
+   "7": 26420,
+   "14": 24078,
+   "30": 20854
+  },
+  "pfx_d4 117 test": {
+   "0": 30631,
+   "7": 26420,
+   "14": 24078,
+   "30": 20854
+  },
+  "pfx_d7 117 val": {
+   "0": 25240,
+   "7": 21837
+  },
+  "pfx_only7 117 val": {
+   "7": 21837
+  }
+ },
+ "xsession": [
+  {
+   "unit": "val115",
+   "seed": 0,
+   "in_session": 0.42632251263919235,
+   "round2_cache": 0.42632251263919235,
+   "diff": 0.0,
+   "same_bills": true
+  },
+  {
+   "unit": "val115",
+   "seed": 1,
+   "in_session": 0.43427039586981697,
+   "round2_cache": 0.43427039586981697,
+   "diff": 0.0,
+   "same_bills": true
+  },
+  {
+   "unit": "val115",
+   "seed": 2,
+   "in_session": 0.4304966949232746,
+   "round2_cache": 0.4304966949232746,
+   "diff": 0.0,
+   "same_bills": true
+  },
+  {
+   "unit": "test117",
+   "seed": 0,
+   "in_session": 0.4531689440489652,
+   "round2_cache": 0.4531689440489652,
+   "diff": 0.0,
+   "same_bills": true
+  },
+  {
+   "unit": "test117",
+   "seed": 1,
+   "in_session": 0.4566338625250316,
+   "round2_cache": 0.4566338625250316,
+   "diff": 0.0,
+   "same_bills": true
+  },
+  {
+   "unit": "test117",
+   "seed": 2,
+   "in_session": 0.4506677686613795,
+   "round2_cache": 0.4506677686613795,
+   "diff": 0.0,
+   "same_bills": true
+  },
+  {
+   "unit": "val116",
+   "seed": 0,
+   "in_session": 0.4119317671454744,
+   "round2_cache": 0.4119317671454744,
+   "diff": 0.0,
+   "same_bills": true
+  },
+  {
+   "unit": "val116",
+   "seed": 1,
+   "in_session": 0.4141765829347585,
+   "round2_cache": 0.4141765829347585,
+   "diff": 0.0,
+   "same_bills": true
+  },
+  {
+   "unit": "val116",
+   "seed": 2,
+   "in_session": 0.4131665647353377,
+   "round2_cache": 0.4131665647353377,
+   "diff": 0.0,
+   "same_bills": true
+  }
+ ],
+ "timing_s": {
+  "load corpus": 3.85,
+  "day-0 FoldData (117 val)": 3.29,
+  "prefix data (117 val)": 38.05,
+  "truncation tests": 2.9,
+  "phase 0": 333.92,
+  "phase 1 val 116": 1518.38,
+  "phase 1 val 115": 1522.15,
+  "phase 2 test 117": 1460.38,
+  "phase 3 ablations": 552.13
+ }
+}

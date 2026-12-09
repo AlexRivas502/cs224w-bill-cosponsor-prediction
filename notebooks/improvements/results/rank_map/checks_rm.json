@@ -1,0 +1,145 @@
+{
+ "refit_invariance": {
+  "check": "refit invariance (with / without the evaluation Congress)",
+  "mode": "rm",
+  "fitted_on": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "evaluation": [
+   116
+  ],
+  "node": {
+   "leg": true,
+   "hbill": true,
+   "comm": true,
+   "tbill": true
+  },
+  "phi": true,
+  "ok": true
+ },
+ "monotonicity": {
+  "check": "per-column monotonicity",
+  "columns": 217,
+  "bad": [],
+  "ok": true
+ },
+ "allowlist": {
+  "check": "allowlist (FORBIDDEN_PATTERNS)",
+  "new_names": [
+   "zero__tenure_win",
+   "zero__log_sponsored_pc",
+   "zero__log_cosponsored_pc",
+   "zero__log_cosp_final",
+   "zero__cross_cosp_share",
+   "zero__log_cosp_t0",
+   "zero__cosp_t0_cross_share",
+   "zero__cosp_t0_majority_share"
+  ],
+  "ok": true
+ },
+ "perturbation": [
+  {
+   "check": "perturbation",
+   "model": "pair_mlp__rm",
+   "task": "t1",
+   "protocol": "stream",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  },
+  {
+   "check": "perturbation",
+   "model": "pair_mlp__rm",
+   "task": "t2",
+   "protocol": "plain",
+   "congress": 116,
+   "days": [
+    17961,
+    18521
+   ],
+   "bills": 41,
+   "ok": true
+  }
+ ],
+ "fitted_on": {
+  "leg": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "hbill": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "comm": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ],
+  "tbill": [
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115
+  ]
+ },
+ "phi_fitted_on": [
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115
+ ],
+ "fit_congresses": [
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115
+ ],
+ "congresses": [
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116
+ ],
+ "tabular": {
+  "gbdt_max_abs_diff": 0.0,
+  "ok": true,
+  "tol": 0.002
+ }
+}

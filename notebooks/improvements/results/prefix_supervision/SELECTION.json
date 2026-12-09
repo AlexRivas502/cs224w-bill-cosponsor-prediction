@@ -1,0 +1,25 @@
+{
+ "rule": "ADOPT iff d116 > D_TOL and d115 > D_TOL, where dXXX = mean over seeds 0-2 of the seed-paired difference (variant - lineage_g3) in Recall@20 on val XXX, on identical bills (lineage_g3 = the in-session reference). NOT ADOPTED (val 115) if only d116 passes; NOT ADOPTED (val 116) if only d115 passes; NOT BETTER if neither passes; FAILED if a required run is missing or failed. Winner = the ADOPT candidate with the largest d116; if both ADOPT and are within D_TOL of each other, the declared order wins (pfx_d4_bal). No ADOPT -> lineage_g3 stays. Test 117 is reported, never used.",
+ "d_tol": 0.005,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "reference_source": "session",
+ "decisions": {
+  "pfx_d4_bal": "ADOPT",
+  "pfx_d4": "ADOPT"
+ },
+ "d116": {
+  "pfx_d4_bal": 0.00611974973822027,
+  "pfx_d4": 0.006049017165264181
+ },
+ "d115": {
+  "pfx_d4_bal": 0.011057864209693366,
+  "pfx_d4": 0.0090583903193824
+ },
+ "winner": "pfx_d4_bal",
+ "val_sha256": "0f1610a41e3ed807cd98a836b0fa0d8e08aff52e2d8666bda8e923566b85d7a1",
+ "written": "2026-12-05 11:46:59"
+}

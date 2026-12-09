@@ -1,0 +1,14 @@
+{
+ "t1": {
+  "pair_mlp": 125146,
+  "hetero_sage": 685914,
+  "rgcn": 290866,
+  "lightgcn": 462692
+ },
+ "t2": {
+  "pair_mlp": 124922,
+  "hetero_sage": 685690,
+  "rgcn": 290642,
+  "lightgcn": 462468
+ }
+}

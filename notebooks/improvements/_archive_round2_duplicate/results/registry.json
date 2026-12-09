@@ -1,0 +1,172 @@
+{
+ "schema": 1,
+ "note": "Registry of the improvement rounds, read by improvements.leaderboard (results/LEADERBOARD.md). Paths are relative to this file (notebooks/improvements/results/). Model names are the exact names in each results.csv. A later round only appends slugs under 'ideas'. adopted: true / false = stored decision; null = filled at build time from the slug's decision file (selection.json, verdict.json, recipe.json) or, if that file is missing, computed as val gain vs the reference of its round > config.D_TOL and marked '(computed)'. The older notebooks/improvements/registry.json (round-1 + pilot schema) is superseded by this file and left untouched, because improvements.rank_features and improvements.design_space still read it.",
+ "baselines": {
+  "results": "../../baselines_results/reference_fold117_3seeds/results.csv",
+  "models": {
+   "pair_mlp": {"label": "PairMLP", "tasks": ["t1", "t2"]},
+   "hetero_sage": {"label": "G1 HeteroSAGE", "tasks": ["t1", "t2"]},
+   "rgcn": {"label": "G2 R-GCN", "tasks": ["t1", "t2"]},
+   "lightgcn": {"label": "G3 LightGCN-feat", "tasks": ["t1", "t2"]},
+   "TabGBDT": {"label": "TabGBDT", "tasks": ["t2"]}
+  },
+  "heuristic_kinds": ["heuristic"],
+  "exclude_kinds": ["reference_leaky"]
+ },
+ "ideas": {
+  "boosted_residual": {
+   "round": 1, "id": "01", "title": "Boosted residual (GBDT offset + GNN residual)", "status": "active",
+   "notes": "Not better on either task.",
+   "models": {
+    "boosted_g3": {"label": "01 Boosted residual, G3 residual", "tasks": ["t1", "t2"], "primary": true, "hidden": false,
+                   "adopted": {"t1": false, "t2": false}, "adopted_source": "round-1 verdict (README)"},
+    "boosted_pair": {"label": "01 Boosted residual, PairMLP residual", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                     "adopted": {"t1": false, "t2": false}, "adopted_source": "round-1 verdict (README)"},
+    "gbdt_offset": {"label": "01 GBDT offset alone", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                    "adopted": {"t1": false, "t2": false}, "adopted_source": "round-1 verdict (README)"}
+   }
+  },
+  "lineage_memory": {
+   "round": 1, "id": "02", "title": "Lineage memory (target bills read their earlier versions)", "status": "active",
+   "notes": "lineage_g3 adopted on t1; it is the round-2 reference for t1.",
+   "models": {
+    "lineage_g3": {"label": "02 G3+lineage", "tasks": ["t1", "t2"], "primary": true, "hidden": false,
+                   "adopted": {"t1": true, "t2": false}, "adopted_source": "round-1 verdict (README)"},
+    "lineage_pairmlp": {"label": "02 PairMLP+lineage counts", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                        "adopted": {"t1": false, "t2": false}, "adopted_source": "round-1 verdict (README)"}
+   }
+  },
+  "survival_multitask": {
+   "round": 1, "id": "03", "title": "Survival multitask (hazard + funnel targets)", "status": "active",
+   "notes": "Not better on either task.",
+   "models": {
+    "survival_t1": {"label": "03 Survival auxiliary (t1)", "tasks": ["t1"], "primary": true, "hidden": false,
+                    "adopted": {"t1": false, "t2": null}, "adopted_source": "round-1 verdict (README)"},
+    "survival_mt": {"label": "03 Survival multitask", "tasks": ["t2"], "primary": true, "hidden": false,
+                    "adopted": {"t1": null, "t2": false}, "adopted_source": "round-1 verdict (README)"},
+    "survival_hz": {"label": "03 Hazard only", "tasks": ["t2"], "primary": false, "hidden": false,
+                    "adopted": {"t1": null, "t2": false}, "adopted_source": "round-1 verdict (README)"}
+   }
+  },
+  "coalition_cascade": {
+   "round": 1, "id": "04", "title": "Coalition cascade (two-wave noisy-OR from the day-0 coalition)", "status": "active",
+   "notes": "Not better; cascade_g3 is the best round-1 t2 validation, below D_TOL.",
+   "models": {
+    "cascade_g3": {"label": "04 Coalition cascade on G3", "tasks": ["t1", "t2"], "primary": true, "hidden": false,
+                   "adopted": {"t1": false, "t2": false}, "adopted_source": "round-1 verdict (README)"},
+    "cascade_g3_nox": {"label": "04 Cascade, no Task-1 auxiliary", "tasks": ["t2"], "primary": false, "hidden": false,
+                       "adopted": {"t1": null, "t2": false}, "adopted_source": "round-1 verdict (README)"}
+   }
+  },
+  "stream_snap": {
+   "round": 1, "id": "05", "title": "StreamSnap (monthly Congress-k snapshots with GRU memory)", "status": "active",
+   "notes": "Not better.",
+   "models": {
+    "stream_snap": {"label": "05 StreamSnap", "tasks": ["t1"], "primary": true, "hidden": false,
+                    "adopted": {"t1": false, "t2": null}, "adopted_source": "round-1 verdict (README)"},
+    "stream_snap_zero": {"label": "05 StreamSnap, zero-stream ablation", "tasks": ["t1"], "primary": false, "hidden": false,
+                         "adopted": {"t1": false, "t2": null}, "adopted_source": "round-1 verdict (README)"}
+   }
+  },
+  "rank_features": {
+   "round": 2, "id": "06", "title": "Rank features (empirical-CDF to N(0,1) map of numeric node and pair features)", "status": "active",
+   "notes": "rf models alone are never adopted (no 115 check); verdict.json rf_helps only tells notebook 09 whether to combine rf with the design pick.",
+   "decision": {"kind": "rf_verdict", "path": "rank_features/verdict.json"},
+   "models": {
+    "lineage_g3__rf": {"label": "06 G3+lineage + rank features", "tasks": ["t1"], "primary": true, "hidden": false,
+                       "adopted": {"t1": false, "t2": null}, "adopted_source": "rule: rf models have no 115 check"},
+    "rgcn__rf": {"label": "06 G2 R-GCN + rank features", "tasks": ["t2"], "primary": true, "hidden": false,
+                 "adopted": {"t1": null, "t2": false}, "adopted_source": "rule: rf models have no 115 check"},
+    "lightgcn__rf": {"label": "06 G3 LightGCN-feat + rank features", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                     "adopted": {"t1": false, "t2": false}, "adopted_source": "rule: rf models have no 115 check"},
+    "pair_mlp__rf": {"label": "06 PairMLP + rank features", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                     "adopted": {"t1": false, "t2": false}, "adopted_source": "rule: rf models have no 115 check"}
+   }
+  },
+  "design_search_t1": {
+   "round": 2, "id": "07", "title": "GraphGym design search, t1 (controlled random search, confirmation, 115 guard)", "status": "active",
+   "notes": "Adoption of the winner read from selection.json (val116 gain vs reference > D_TOL and passed_115).",
+   "decision": {"kind": "selection", "path": "design_search_t1/selection.json"},
+   "models": {
+    "dsg_lineage": {"label": "07 LineageGym (G3+lineage, design search)", "tasks": ["t1"], "primary": true, "hidden": false,
+                    "adopted": {"t1": null, "t2": null}, "adopted_source": "design_search_t1/selection.json"},
+    "dsg_gym_lin": {"label": "07 GymHGNN + lineage counts (design search)", "tasks": ["t1"], "primary": false, "hidden": false,
+                    "adopted": {"t1": null, "t2": null}, "adopted_source": "design_search_t1/selection.json"},
+    "lineage_g3_ref115": {"label": "02 G3+lineage (reference, val 115)", "tasks": ["t1"], "primary": false, "hidden": true,
+                          "adopted": {"t1": null, "t2": null}, "adopted_source": "115-guard reference rows (fold 116 only)"}
+   }
+  },
+  "design_search_t2": {
+   "round": 2, "id": "08", "title": "GraphGym design search, t2 (controlled random search, confirmation, 115 guard)", "status": "active",
+   "notes": "Adoption of the winner read from selection.json (val116 gain vs reference > D_TOL and passed_115).",
+   "decision": {"kind": "selection", "path": "design_search_t2/selection.json"},
+   "models": {
+    "dsg_g3": {"label": "08 LightGym (G3, design search)", "tasks": ["t2"], "primary": true, "hidden": false,
+               "adopted": {"t1": null, "t2": null}, "adopted_source": "design_search_t2/selection.json"},
+    "dsg_rgcn": {"label": "08 GymRGCN (G2, design search)", "tasks": ["t2"], "primary": true, "hidden": false,
+                 "adopted": {"t1": null, "t2": null}, "adopted_source": "design_search_t2/selection.json"},
+    "dsg_gym": {"label": "08 GymHGNN (design search)", "tasks": ["t2"], "primary": false, "hidden": false,
+                "adopted": {"t1": null, "t2": null}, "adopted_source": "design_search_t2/selection.json"},
+    "rgcn_ref115": {"label": "G2 R-GCN (reference, val 115)", "tasks": ["t2"], "primary": false, "hidden": true,
+                    "adopted": {"t1": null, "t2": null}, "adopted_source": "115-guard reference rows (fold 116 only)"}
+   }
+  },
+  "combined": {
+   "round": 2, "id": "09", "title": "Combined: best design per task plus rank features if they helped", "status": "active",
+   "notes": "combined_<task> rows exist only if rf helped and the design pick was retrained under rf; otherwise recipe.json points at the source row (copied_from), which is tagged 'round-2 final (task)'.",
+   "decision": {"kind": "recipe", "path": "combined/recipe.json"},
+   "models": {
+    "combined_t1": {"label": "09 Combined t1 (design pick + rank features)", "tasks": ["t1"], "primary": true, "hidden": false,
+                    "adopted": {"t1": null, "t2": null}, "adopted_source": "combined/recipe.json"},
+    "combined_t2": {"label": "09 Combined t2 (design pick + rank features)", "tasks": ["t2"], "primary": true, "hidden": false,
+                    "adopted": {"t1": null, "t2": null}, "adopted_source": "combined/recipe.json"}
+   }
+  },
+  "rank_map": {
+   "round": 2, "id": "06p", "title": "Rank map pilot (validation only; superseded by rank_features)", "status": "superseded",
+   "notes": "Pilot of idea 06; its rf validation rows are re-run or reused by rank_features.",
+   "models": {
+    "lineage_g3__rm": {"label": "06p G3+lineage + rank map (pilot)", "tasks": ["t1"], "primary": true, "hidden": false,
+                       "adopted": {"t1": false, "t2": null}, "adopted_source": "pilot, validation only"},
+    "lineage_g3__z": {"label": "06p G3+lineage z-score rerun (pilot)", "tasks": ["t1"], "primary": false, "hidden": false,
+                      "adopted": {"t1": false, "t2": null}, "adopted_source": "pilot, validation only"},
+    "pair_mlp__rm": {"label": "06p PairMLP + rank map (pilot)", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                     "adopted": {"t1": false, "t2": false}, "adopted_source": "pilot, validation only"},
+    "pair_mlp__rm_noind": {"label": "06p PairMLP + rank map, no indicators (pilot)", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                           "adopted": {"t1": false, "t2": false}, "adopted_source": "pilot, validation only"},
+    "pair_mlp__rm_title": {"label": "06p PairMLP + rank map incl. title (pilot)", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                           "adopted": {"t1": false, "t2": false}, "adopted_source": "pilot, validation only"},
+    "pair_mlp__z": {"label": "06p PairMLP z-score rerun (pilot)", "tasks": ["t1", "t2"], "primary": false, "hidden": false,
+                    "adopted": {"t1": false, "t2": false}, "adopted_source": "pilot, validation only"},
+    "rgcn__rm": {"label": "06p G2 R-GCN + rank map (pilot)", "tasks": ["t2"], "primary": true, "hidden": false,
+                 "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"},
+    "rgcn__z": {"label": "06p G2 R-GCN z-score rerun (pilot)", "tasks": ["t2"], "primary": false, "hidden": false,
+                "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"},
+    "lightgcn__rm": {"label": "06p G3 LightGCN-feat + rank map (pilot)", "tasks": ["t2"], "primary": false, "hidden": false,
+                     "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"},
+    "lightgcn__z": {"label": "06p G3 LightGCN-feat z-score rerun (pilot)", "tasks": ["t2"], "primary": false, "hidden": false,
+                    "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"},
+    "TabGBDT__raw": {"label": "06p TabGBDT raw x_b (pilot)", "tasks": ["t2"], "primary": false, "hidden": false,
+                     "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"},
+    "TabGBDT__rm": {"label": "06p TabGBDT rank-mapped x_b (pilot)", "tasks": ["t2"], "primary": false, "hidden": false,
+                    "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"},
+    "TabGBDT__rm_noind": {"label": "06p TabGBDT rank-mapped x_b, no indicators (pilot)", "tasks": ["t2"], "primary": false, "hidden": false,
+                          "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"},
+    "TabLogReg__raw": {"label": "06p TabLogReg raw x_b (pilot)", "tasks": ["t2"], "primary": false, "hidden": false,
+                       "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"},
+    "TabLogReg__rm": {"label": "06p TabLogReg rank-mapped x_b (pilot)", "tasks": ["t2"], "primary": false, "hidden": false,
+                      "adopted": {"t1": null, "t2": false}, "adopted_source": "pilot, validation only"}
+   }
+  },
+  "graphgym_design": {
+   "round": 2, "id": "07p", "title": "GraphGym pilot screening (seed 100, validation only; superseded by design_search_t1/t2)", "status": "superseded",
+   "notes": "Screening runs only (search_rows.csv); no results.csv. Reused by design_search_t1/t2 when the code path is unchanged.",
+   "models": {}
+  },
+  "round2_final": {
+   "round": 2, "id": "08p", "title": "Pilot round-2 final notebook (superseded by notebooks 07-09)", "status": "superseded",
+   "notes": "Never run to completion; listed so a stray results.csv is not shown as a round-2 result.",
+   "models": {}
+  }
+ }
+}

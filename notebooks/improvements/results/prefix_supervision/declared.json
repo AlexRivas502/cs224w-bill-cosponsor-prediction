@@ -1,0 +1,92 @@
+{
+ "sha256": "bc44e79a6dde0d055164732acb27e6aea80cae0c36651b3653d7afe4f1acefd4",
+ "written": "2026-12-05 10:49:59",
+ "variants": [
+  {
+   "name": "pfx_d0",
+   "prefixes": [
+    0
+   ],
+   "weighting": "uniform",
+   "role": "check",
+   "label": "R3 prefix {0} (check)",
+   "why": "fit_prefix + the step-matched sampler with T={0} must reproduce train.fit lineage_g3 (identity check)"
+  },
+  {
+   "name": "pfx_d4_bal",
+   "prefixes": [
+    0,
+    7,
+    14,
+    30
+   ],
+   "weighting": "balanced",
+   "role": "candidate",
+   "label": "R3 prefixes {0,7,14,30}, day 0 = half the loss",
+   "why": "PRIMARY: weekly steps 7, 14 inside the first window and 30 = the next window; day 0 keeps half the expected loss mass to protect the evaluation distribution"
+  },
+  {
+   "name": "pfx_d4",
+   "prefixes": [
+    0,
+    7,
+    14,
+    30
+   ],
+   "weighting": "uniform",
+   "role": "candidate",
+   "label": "R3 prefixes {0,7,14,30}, uniform",
+   "why": "GraphRNN analogue (unweighted sum over teacher-forced steps); the pre-declared weighting ablation"
+  },
+  {
+   "name": "pfx_d7",
+   "prefixes": [
+    0,
+    7
+   ],
+   "weighting": "uniform",
+   "role": "ablation",
+   "label": "R3 prefixes {0,7} (ablation)",
+   "why": "minimal-shift prefix set (data.py-native day 7)"
+  },
+  {
+   "name": "pfx_only7",
+   "prefixes": [
+    7
+   ],
+   "weighting": "uniform",
+   "role": "ablation",
+   "label": "R3 day-7 prefix only (ablation)",
+   "why": "transfer gap between the day-7 prefix distribution and day-0 evaluation"
+  }
+ ],
+ "candidates": [
+  "pfx_d4_bal",
+  "pfx_d4"
+ ],
+ "ablations": [
+  "pfx_d7",
+  "pfx_only7"
+ ],
+ "rule": "ADOPT iff d116 > D_TOL and d115 > D_TOL, where dXXX = mean over seeds 0-2 of the seed-paired difference (variant - lineage_g3) in Recall@20 on val XXX, on identical bills (lineage_g3 = the in-session reference). NOT ADOPTED (val 115) if only d116 passes; NOT ADOPTED (val 116) if only d115 passes; NOT BETTER if neither passes; FAILED if a required run is missing or failed. Winner = the ADOPT candidate with the largest d116; if both ADOPT and are within D_TOL of each other, the declared order wins (pfx_d4_bal). No ADOPT -> lineage_g3 stays. Test 117 is reported, never used.",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "d_tol": 0.005,
+ "mde": 0.01,
+ "schedule": "step_matched",
+ "fold": 117,
+ "guard_fold": 116,
+ "code_version": "1",
+ "reference": "lineage_g3",
+ "config_hashes": {
+  "lineage_g3": "94bcd4d26571f5a288e37ac2ab2d3beb65fe86d5",
+  "pfx_d0": "12008b6e3b9a505a69514167c3a1106ddd82f5e6",
+  "pfx_d4_bal": "16a88b3dcf5b9d3c50e050ec06c98908e36a05f5",
+  "pfx_d4": "a645ac2e753fe90decde254e72c99728836ebcb7",
+  "pfx_d7": "ee0681fad101745c333b48eaea447e53f3b26c9b",
+  "pfx_only7": "6e5f2eef01d1685582133091142708cf7fe53137"
+ }
+}

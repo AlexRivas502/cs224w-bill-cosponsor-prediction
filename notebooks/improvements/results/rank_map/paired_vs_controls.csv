@@ -1,0 +1,17 @@
+fold,task,t0,protocol,model,vs,metric,diff_mean,diff_sd,ci_low_min,ci_high_max,seeds,mde,real
+117,t1,0,stream,G3+lineage [rank map],G3+lineage [z-score (in-session control)],Recall@20,-0.0025602744519394724,0.001314799921714409,-0.01020396059926393,0.005197797276416046,3,0.01,False
+117,t1,0,stream,PairMLP [rank map],PairMLP [z-score (in-session control)],Recall@20,0.000250474699541488,0.0050543584947411666,-0.0088866650366703,0.012287917450950068,3,0.01,False
+117,t1,0,stream,PairMLP [rank map],G3+lineage [z-score (in-session control)],Recall@20,-0.04564876142321176,0.0026315053408121165,-0.056700066313232926,-0.033811509843858036,3,0.01,True
+117,t2,0,plain,G2 R-GCN [rank map],G2 R-GCN [z-score (in-session control)],AUROC,1.6949784770551684e-05,0.006951899997703318,-0.015594107766660719,0.020621629556500865,3,0.01,False
+117,t2,0,plain,G3 LightGCN-feat [rank map],G3 LightGCN-feat [z-score (in-session control)],AUROC,0.0035980095939362653,0.006758551689449745,-0.010501470876232322,0.022197645556092768,3,0.01,False
+117,t2,0,plain,G3 LightGCN-feat [rank map],G2 R-GCN [z-score (in-session control)],AUROC,0.0005741739591026788,0.0063484964384651265,-0.01868833636927867,0.020138469689436538,3,0.01,False
+117,t2,0,plain,PairMLP [rank map],PairMLP [z-score (in-session control)],AUROC,0.0030271480047447583,0.004333922954417018,-0.00782915065572124,0.013340144641798201,3,0.01,False
+117,t2,0,plain,PairMLP [rank map],G2 R-GCN [z-score (in-session control)],AUROC,-0.008942175272114161,0.005049493782209903,-0.024465773595027118,0.008264202604331779,3,0.01,False
+117,t1,0,stream,"PairMLP [rank map, no indicators]",PairMLP [z-score (in-session control)],Recall@20,-0.003998447993140662,0.00012203980487244501,-0.01128320049409222,0.0030717462479674506,3,0.01,False
+117,t1,0,stream,"PairMLP [rank map, no indicators]",G3+lineage [z-score (in-session control)],Recall@20,-0.049897684115893924,0.002400417202451789,-0.0610921880840641,-0.03882211396372695,3,0.01,True
+117,t2,0,plain,"PairMLP [rank map, no indicators]",PairMLP [z-score (in-session control)],AUROC,0.0025722492036137634,0.0009242979639558001,-0.010513355993079714,0.013016031783367283,3,0.01,False
+117,t2,0,plain,"PairMLP [rank map, no indicators]",G2 R-GCN [z-score (in-session control)],AUROC,-0.009397074073245157,0.005070722226190699,-0.026206924655208835,0.009702168072425722,3,0.01,False
+117,t1,0,stream,PairMLP [rank map incl. title],PairMLP [z-score (in-session control)],Recall@20,-0.0004845354680184657,0.00470994326650311,-0.011108166872280625,0.010727911684162214,3,0.01,False
+117,t1,0,stream,PairMLP [rank map incl. title],G3+lineage [z-score (in-session control)],Recall@20,-0.04638377159077173,0.00308981579776855,-0.05889131210471081,-0.03523882813912099,3,0.01,True
+117,t2,0,plain,PairMLP [rank map incl. title],PairMLP [z-score (in-session control)],AUROC,-0.002051043321919077,0.0063634455552155295,-0.016568607088921914,0.012572264759088082,3,0.01,False
+117,t2,0,plain,PairMLP [rank map incl. title],G2 R-GCN [z-score (in-session control)],AUROC,-0.014020366598777997,0.0035313487053152785,-0.03159316973163091,0.0018260756728359598,3,0.01,False

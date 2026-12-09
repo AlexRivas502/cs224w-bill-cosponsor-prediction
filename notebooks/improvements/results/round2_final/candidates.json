@@ -1,0 +1,335 @@
+{
+ "rule": "ADOPT iff d116 > D_TOL[task] AND d115 > 0 (and, for t2, the 5-seed d116 > D_TOL); PROMISING iff d116 > D_TOL but the val-115 or the 5-seed check fails; NOT BETTER otherwise; FAILED if a required run failed. d116 / d115 = mean over seeds 0-2 of (candidate - in-session reference) on val 116 / val 115, same bills. Winner = the ADOPT cell with the largest d116; cells within D_TOL of it -> fewer parameters, then the declared order (closest to the reference first). No ADOPT cell -> the reference stays.",
+ "d_tol": {
+  "t1": 0.005,
+  "t2": 0.01
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "extra_t2_seeds": [
+  3,
+  4
+ ],
+ "fold": 117,
+ "guard_fold": 116,
+ "n_candidates": 5,
+ "finalists_sha256": "79b06dbade4a8ad46e43e8782f0c88882621aa775a8c888c65003db6226e278d",
+ "tasks": {
+  "t1": {
+   "reference": "lineage_g3__z",
+   "cells": [
+    {
+     "cell": "lineage_g3__z",
+     "model": "lineage_g3",
+     "norm": "z",
+     "role": "reference",
+     "idea": "02 lineage (round-1 best)",
+     "label": "G3+lineage (in-session reference)",
+     "status": "declared",
+     "config_hash": "f0bdb08af3c5b3660e94bc588a8f2784983d1005"
+    },
+    {
+     "cell": "lineage_g3__rm",
+     "model": "lineage_g3",
+     "norm": "rm",
+     "role": "candidate",
+     "idea": "06 rank map",
+     "label": "G3+lineage + rank map",
+     "status": "declared",
+     "config_hash": "369b8dc795d4d9f999a08280db0e9d985c886272"
+    },
+    {
+     "cell": "gym_t1_ref",
+     "model": "gym_ref",
+     "norm": "z",
+     "role": "candidate",
+     "idea": "07 GraphGym",
+     "label": "GymHGNN gym_ref",
+     "status": "declared",
+     "config_hash": "426d8b702c8ff55da6d01a394b14d2491764be71",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.2,
+      "act": "relu",
+      "aggr": "mean",
+      "layers": 2,
+      "pre": 1,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.2/relu/mean/L2/pre1/post1/skip-sum/lr0.003",
+     "d": 128,
+     "params_budgeted": 685955,
+     "tuned_on": []
+    },
+    {
+     "cell": "gym_t1_F1",
+     "model": "gym_f1",
+     "norm": "z",
+     "role": "candidate",
+     "idea": "07 GraphGym",
+     "label": "GymHGNN F1 (consensus)",
+     "status": "declared",
+     "config_hash": "ad6b3b45125ac49ac076e9f5edd51d3653a1e212",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.3,
+      "act": "swish",
+      "aggr": "sum",
+      "layers": 4,
+      "pre": 2,
+      "post": 3,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.3/swish/sum/L4/pre2/post3/skip-sum/lr0.003",
+     "d": 80,
+     "params_budgeted": 665715,
+     "tuned_on": [
+      116
+     ]
+    },
+    {
+     "cell": "gym_t1_F2",
+     "model": "gym_f2",
+     "norm": "z",
+     "role": "candidate",
+     "idea": "07 GraphGym",
+     "label": "GymHGNN F2 (best single)",
+     "status": "declared",
+     "config_hash": "a8162de46b6a836aeefbb96da86fe400a759d184",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.0,
+      "act": "relu",
+      "aggr": "sum",
+      "layers": 2,
+      "pre": 1,
+      "post": 2,
+      "conn": "skip-sum",
+      "lr": 0.01
+     },
+     "design_str": "layer/do0/relu/sum/L2/pre1/post2/skip-sum/lr0.01",
+     "d": 128,
+     "params_budgeted": 735491,
+     "tuned_on": [
+      116
+     ]
+    },
+    {
+     "cell": "gym_t1_F1__rm",
+     "model": "gym_f1",
+     "norm": "rm",
+     "role": "candidate",
+     "idea": "07 + 06 combination",
+     "label": "GymHGNN F1 + rank map",
+     "status": "declared",
+     "config_hash": "a29f8d90c049301c09a81cc02c6f100fc8b7ce25",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.3,
+      "act": "swish",
+      "aggr": "sum",
+      "layers": 4,
+      "pre": 2,
+      "post": 3,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.3/swish/sum/L4/pre2/post3/skip-sum/lr0.003",
+     "d": 80,
+     "params_budgeted": 665715,
+     "tuned_on": [
+      116
+     ]
+    },
+    {
+     "cell": "pair_mlp__rm",
+     "model": "pair_mlp",
+     "norm": "rm",
+     "role": "descriptive",
+     "idea": "06 rank map",
+     "label": "PairMLP + rank map",
+     "status": "declared",
+     "config_hash": "7a24589380ac07699cf172e755f00ce15e92c4e1"
+    }
+   ]
+  },
+  "t2": {
+   "reference": "rgcn__z",
+   "cells": [
+    {
+     "cell": "rgcn__z",
+     "model": "rgcn",
+     "norm": "z",
+     "role": "reference",
+     "idea": "baseline G2 (best by val)",
+     "label": "G2 R-GCN (in-session reference)",
+     "status": "declared",
+     "config_hash": "55e2cff30ef03cd4d7ae759bde6b2a8d50b7bdc8"
+    },
+    {
+     "cell": "rgcn__rm",
+     "model": "rgcn",
+     "norm": "rm",
+     "role": "candidate",
+     "idea": "06 rank map",
+     "label": "G2 R-GCN + rank map",
+     "status": "declared",
+     "config_hash": "afe20b1d85ed461cca60dcd88d6b44b5bdd22d40"
+    },
+    {
+     "cell": "gym_t2_ref",
+     "model": "gym_ref",
+     "norm": "z",
+     "role": "candidate",
+     "idea": "07 GraphGym",
+     "label": "GymHGNN gym_ref",
+     "status": "declared",
+     "config_hash": "6558fbf0c88261da29b3a5e27f3f38d99954e149",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.2,
+      "act": "relu",
+      "aggr": "mean",
+      "layers": 2,
+      "pre": 1,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.2/relu/mean/L2/pre1/post1/skip-sum/lr0.003",
+     "d": 128,
+     "params_budgeted": 685690,
+     "tuned_on": []
+    },
+    {
+     "cell": "gym_t2_F1",
+     "model": "gym_f1",
+     "norm": "z",
+     "role": "candidate",
+     "idea": "07 GraphGym",
+     "label": "GymHGNN F1 (consensus)",
+     "status": "declared",
+     "config_hash": "1f1862396d68faae91d9e8b556d3425a6d459358",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.3,
+      "act": "relu",
+      "aggr": "mean",
+      "layers": 4,
+      "pre": 1,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.3/relu/mean/L4/pre1/post1/skip-sum/lr0.003",
+     "d": 80,
+     "params_budgeted": 579946,
+     "tuned_on": [
+      116
+     ]
+    },
+    {
+     "cell": "gym_t2_F2",
+     "model": "gym_f2",
+     "norm": "z",
+     "role": "candidate",
+     "idea": "07 GraphGym",
+     "label": "GymHGNN F2 (best single)",
+     "status": "declared",
+     "config_hash": "3247c200953899660a76aa1e76be56eafb4eb3fd",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.6,
+      "act": "swish",
+      "aggr": "sum",
+      "layers": 4,
+      "pre": 3,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.6/swish/sum/L4/pre3/post1/skip-sum/lr0.003",
+     "d": 80,
+     "params_budgeted": 633066,
+     "tuned_on": [
+      116
+     ]
+    },
+    {
+     "cell": "gym_t2_F1__rm",
+     "model": "gym_f1",
+     "norm": "rm",
+     "role": "candidate",
+     "idea": "07 + 06 combination",
+     "label": "GymHGNN F1 + rank map",
+     "status": "declared",
+     "config_hash": "02db6cac82f94f18373a1ce1899a211740f8a6d2",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.3,
+      "act": "relu",
+      "aggr": "mean",
+      "layers": 4,
+      "pre": 1,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.3/relu/mean/L4/pre1/post1/skip-sum/lr0.003",
+     "d": 80,
+     "params_budgeted": 579946,
+     "tuned_on": [
+      116
+     ]
+    },
+    {
+     "cell": "pair_mlp__rm",
+     "model": "pair_mlp",
+     "norm": "rm",
+     "role": "descriptive",
+     "idea": "06 rank map",
+     "label": "PairMLP + rank map",
+     "status": "declared",
+     "config_hash": "c8a9787770b6bcafe79a9b9b8f2b9eafc4f365e8"
+    },
+    {
+     "cell": "lightgcn__rm",
+     "model": "lightgcn",
+     "norm": "rm",
+     "role": "descriptive",
+     "idea": "06 rank map",
+     "label": "G3 LightGCN-feat + rank map",
+     "status": "declared",
+     "config_hash": "400f6e3fefd32c8ccf0eb5bd1737b102f527b294"
+    },
+    {
+     "cell": "TabLogReg__rm",
+     "model": "TabLogReg",
+     "norm": "rm",
+     "role": "descriptive",
+     "idea": "06 rank map",
+     "label": "TabLogReg on rank-mapped x_b",
+     "status": "declared",
+     "config_hash": "6f0ed3c6ade6e099ebd30d0a832d79c3cf14fd9b"
+    },
+    {
+     "cell": "TabGBDT__rm",
+     "model": "TabGBDT",
+     "norm": "rm",
+     "role": "descriptive",
+     "idea": "06 rank map",
+     "label": "TabGBDT on rank-mapped x_b (invariance check)",
+     "status": "declared",
+     "config_hash": "a79d40a9987a0fa13d32ca917a5050e11460b41d"
+    }
+   ]
+  }
+ },
+ "written": "2026-12-05 03:48:10"
+}

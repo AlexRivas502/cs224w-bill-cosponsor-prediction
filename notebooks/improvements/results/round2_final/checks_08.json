@@ -1,0 +1,28 @@
+{
+ "perturbation t1:gym_t1_F1__rm": {
+  "check": "perturbation",
+  "cell": "gym_t1_F1__rm",
+  "task": "t1",
+  "protocol": "stream",
+  "congress": 116,
+  "days": [
+   17961,
+   18521
+  ],
+  "bills": 41,
+  "ok": true
+ },
+ "perturbation t2:gym_t2_F1__rm": {
+  "check": "perturbation",
+  "cell": "gym_t2_F1__rm",
+  "task": "t2",
+  "protocol": "plain",
+  "congress": 116,
+  "days": [
+   17961,
+   18521
+  ],
+  "bills": 41,
+  "ok": true
+ }
+}

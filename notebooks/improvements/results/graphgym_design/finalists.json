@@ -1,0 +1,220 @@
+{
+ "tasks": {
+  "t1": {
+   "task": "t1",
+   "complete_bases": 2,
+   "screen_seed": 100,
+   "fold": 117,
+   "val": 116,
+   "metric": "Recall@20",
+   "finalists": [
+    {
+     "name": "gym_ref",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.2,
+      "act": "relu",
+      "aggr": "mean",
+      "layers": 2,
+      "pre": 1,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.2/relu/mean/L2/pre1/post1/skip-sum/lr0.003",
+     "d": 128,
+     "params": 685955,
+     "ref_params": 685914,
+     "params_ratio": 1.0000597742574142,
+     "est_peak_gb": 1.7695218251833849,
+     "feasible": true,
+     "tuned_on": [],
+     "source": "a-priori reference design (control)"
+    },
+    {
+     "name": "gym_f1",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.3,
+      "act": "swish",
+      "aggr": "sum",
+      "layers": 4,
+      "pre": 2,
+      "post": 3,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.3/swish/sum/L4/pre2/post3/skip-sum/lr0.003",
+     "d": 80,
+     "params": 665715,
+     "ref_params": 685914,
+     "params_ratio": 0.9705517018168458,
+     "est_peak_gb": 2.2352884119133525,
+     "feasible": true,
+     "tuned_on": [
+      116
+     ],
+     "source": "consensus of rank distributions",
+     "mean_rank": {
+      "norm": 1.75,
+      "dropout": 1.25,
+      "act": 1.25,
+      "aggr": 1.25,
+      "layers": 1.75,
+      "pre": 1.75,
+      "post": 1.5,
+      "conn": 1.5,
+      "lr": 1.25
+     },
+     "ties": {}
+    },
+    {
+     "name": "gym_f2",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.0,
+      "act": "relu",
+      "aggr": "sum",
+      "layers": 2,
+      "pre": 1,
+      "post": 2,
+      "conn": "skip-sum",
+      "lr": 0.01
+     },
+     "design_str": "layer/do0/relu/sum/L2/pre1/post2/skip-sum/lr0.01",
+     "d": 128,
+     "params": 735491,
+     "ref_params": 685914,
+     "params_ratio": 1.0722787404835008,
+     "est_peak_gb": 1.7480366026273493,
+     "feasible": true,
+     "tuned_on": [
+      116
+     ],
+     "source": "best single screened run",
+     "screened_run_id": "t1.b0.aggr=sum",
+     "screened_val_DO_NOT_QUOTE": 0.42299198002517885,
+     "note": "winner's curse: the screened value is biased upward and is never quoted as a result"
+    }
+   ]
+  },
+  "t2": {
+   "task": "t2",
+   "complete_bases": 2,
+   "screen_seed": 100,
+   "fold": 117,
+   "val": 116,
+   "metric": "AUROC",
+   "finalists": [
+    {
+     "name": "gym_ref",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.2,
+      "act": "relu",
+      "aggr": "mean",
+      "layers": 2,
+      "pre": 1,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.2/relu/mean/L2/pre1/post1/skip-sum/lr0.003",
+     "d": 128,
+     "params": 685690,
+     "ref_params": 685690,
+     "params_ratio": 1.0,
+     "est_peak_gb": 1.7695218251833849,
+     "feasible": true,
+     "tuned_on": [],
+     "source": "a-priori reference design (control)"
+    },
+    {
+     "name": "gym_f1",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.3,
+      "act": "relu",
+      "aggr": "mean",
+      "layers": 4,
+      "pre": 1,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.3/relu/mean/L4/pre1/post1/skip-sum/lr0.003",
+     "d": 80,
+     "params": 579946,
+     "ref_params": 685690,
+     "params_ratio": 0.8457845382023946,
+     "est_peak_gb": 2.1915521732644505,
+     "feasible": true,
+     "tuned_on": [
+      116
+     ],
+     "source": "consensus of rank distributions",
+     "mean_rank": {
+      "norm": 1.5,
+      "dropout": 1.75,
+      "act": 1.25,
+      "aggr": 1.75,
+      "layers": 1.5,
+      "pre": 1.75,
+      "post": 1.5,
+      "conn": 1.25,
+      "lr": 1.75
+     },
+     "ties": {
+      "dropout": [
+       "0",
+       "0.3"
+      ],
+      "aggr": [
+       "mean",
+       "max"
+      ],
+      "pre": [
+       "1",
+       "2"
+      ],
+      "lr": [
+       "0.001",
+       "0.003"
+      ]
+     }
+    },
+    {
+     "name": "gym_f2",
+     "design": {
+      "norm": "layer",
+      "dropout": 0.6,
+      "act": "swish",
+      "aggr": "sum",
+      "layers": 4,
+      "pre": 3,
+      "post": 1,
+      "conn": "skip-sum",
+      "lr": 0.003
+     },
+     "design_str": "layer/do0.6/swish/sum/L4/pre3/post1/skip-sum/lr0.003",
+     "d": 80,
+     "params": 633066,
+     "ref_params": 685690,
+     "params_ratio": 0.9232539485773454,
+     "est_peak_gb": 2.279024650562255,
+     "feasible": true,
+     "tuned_on": [
+      116
+     ],
+     "source": "best single screened run",
+     "screened_run_id": "t2.b1.conn=skip-sum",
+     "screened_val_DO_NOT_QUOTE": 0.8057878740404198,
+     "note": "winner's curse: the screened value is biased upward and is never quoted as a result"
+    }
+   ]
+  }
+ },
+ "rule": "F1 = consensus design: per dimension the value with the lowest mean rank over the complete bases (exact ties go to the gym_ref value, else to the value closest to it, else grid order). F2 = the single best screened run of the task (argmax val metric over all successful screening runs); dropped if it equals F1; its screened value is biased upward (winner's curse) and is never quoted as a result. Plus gym_ref. Every finalist gets d re-solved under the parameter budget. At least N_BASE_MIN complete bases are required.",
+ "written": "2026-12-05 03:39:45",
+ "note": "validation only (fit 109-115, val 116, seed 100); nothing else from notebook 07 may enter 08"
+}

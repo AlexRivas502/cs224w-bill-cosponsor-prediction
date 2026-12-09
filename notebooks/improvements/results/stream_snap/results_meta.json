@@ -1,0 +1,10 @@
+{
+ "idea": "05_stream_snap",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "quick": false,
+ "minutes": 14.0
+}
