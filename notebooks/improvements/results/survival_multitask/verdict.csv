@@ -1,4 +1,0 @@
-task,metric,model,seeds,val,test,best_baseline,base_val,base_test,val_diff,test_diff,d_tol,verdict
-t2,AUROC,survival_mt,3,0.7990 +- 0.0037,0.8321 +- 0.0051,rgcn,0.8043 +- 0.0075,0.8095 +- 0.0022,-0.0053,0.0226,0.01,NOT BETTER
-t2,AUROC,survival_hz,3,0.8024 +- 0.0052,0.8262 +- 0.0060,rgcn,0.8043 +- 0.0075,0.8095 +- 0.0022,-0.0018,0.0167,0.01,NOT BETTER
-t1,Recall@20,survival_t1,3,0.3725 +- 0.0031,0.3972 +- 0.0012,hetero_sage,0.3746 +- 0.0024,0.3934 +- 0.0032,-0.0022,0.0038,0.005,NOT BETTER
