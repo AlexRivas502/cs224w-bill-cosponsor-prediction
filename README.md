@@ -35,7 +35,9 @@ The notebooks read the code and the data from a copy of this repository in your 
 2. **Put it in your Drive.** Upload the folder to `My Drive/` and name it `cs224w-bill-cosponsor-prediction`
    (the ZIP unpacks as `cs224w-bill-cosponsor-prediction-main`; rename it, or change `PROJECT_DIR` in the
    notebooks). Google Drive for desktop is the fastest way to upload it.
-3. **Open a notebook in Colab.** Open it from Drive (right-click → Open with → Google Colaboratory), then
+3. **If the folder was shared with you**, it only appears under *Shared with me*, which Colab cannot open. In
+   Google Drive, right-click it → Organize → Add shortcut → My Drive, and keep its name. You need Editor access.
+4. **Open a notebook in Colab.** Open it from Drive (right-click → Open with → Google Colaboratory), then
    choose Runtime → Run all.
    - The first cell asks for permission to mount your Drive.
    - The second installs the tested package versions and restarts the runtime once. Choose Runtime → Run all
