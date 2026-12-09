@@ -1,4 +1,4 @@
-"""Helpers for the guided tour notebook colab/04_improvements.ipynb.
+"""Helpers for the guided tour notebook colab/CS224W - 05 Graph Based Improvements.ipynb.
 
 The notebook walks through the project's improvements: lineage memory (step A of the final model), prefix
 supervision (step B), and two instructive non-wins (the GraphGym design-space search and rank-transformed

@@ -1,4 +1,4 @@
-"""Statistics and charts of the data exploration notebook (colab/02_data_exploration.ipynb).
+"""Statistics and charts of the data exploration notebook (colab/CS224W - 02 Data Exploration.ipynb).
 
 Every chart in the notebook is one pair of functions here: a statistic (returns a DataFrame or dict computed
 from the parsed tables) and a `plot_*` function (returns a matplotlib Figure). The data comes from the

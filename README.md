@@ -20,10 +20,11 @@ Run them in order in Google Colab. Each starts with the same two setup cells.
 
 | Notebook | What it shows | Time on a free Colab CPU |
 |---|---|---|
-| [`colab/01_data_parsing.ipynb`](colab/01_data_parsing.ipynb) | Downloads the raw data (GovInfo bulk files, Congress.gov API) and builds the 21 Parquet tables. Skips anything already in your Drive | seconds if the tables are there; ~2 h from scratch |
-| [`colab/02_data_exploration.ipynb`](colab/02_data_exploration.ipynb) | The charts that shaped the evaluation protocol, the baselines and the new edge type | a few minutes |
-| [`colab/03_baselines.ipynb`](colab/03_baselines.ipynb) | Heuristics, tabular models, PairMLP and three GNNs on both tasks | instant (saved results); ~45–60 min to re-run |
-| [`colab/04_improvements.ipynb`](colab/04_improvements.ipynb) | Lineage edges and prefix training (adopted), and two ideas that did not help | ~1–3 min; retraining optional |
+| [CS224W - 01 Data Parsing](colab/CS224W%20-%2001%20Data%20Parsing.ipynb) | Downloads the raw data (GovInfo bulk files, Congress.gov API) and builds the 21 Parquet tables. Skips anything already in your Drive | seconds if the tables are there; ~2 h from scratch |
+| [CS224W - 02 Data Exploration](colab/CS224W%20-%2002%20Data%20Exploration.ipynb) | The charts that shaped the evaluation protocol, the baselines and the new edge type | a few minutes |
+| [CS224W - 03 Heuristic & Graph Baselines](colab/CS224W%20-%2003%20Heuristic%20%26%20Graph%20Baselines.ipynb) | Heuristics, tabular models, PairMLP and three GNNs on both tasks | instant (saved results); ~45–60 min to re-run |
+| CS224W - 04 Kumo Relational *(in progress)* | The Kumo Relational foundation-model baseline | – |
+| [CS224W - 05 Graph Based Improvements](colab/CS224W%20-%2005%20Graph%20Based%20Improvements.ipynb) | Lineage edges and prefix training (adopted), and two ideas that did not help | ~1–3 min; retraining optional |
 
 ## Running in Colab
 
@@ -40,7 +41,7 @@ The notebooks read the code and the data from a copy of this repository in your 
    - The second installs the tested package versions and restarts the runtime once. Choose Runtime → Run all
      again after the restart.
 
-**Notebook 01 only needs a key if data is missing.** Get a free Congress.gov API key at
+**The data parsing notebook only needs a key if data is missing.** Get a free Congress.gov API key at
 <https://api.congress.gov/sign-up/> and add it as a Colab secret named `CONGRESS_API_KEY` (key icon in the left
 sidebar).
 
@@ -59,6 +60,6 @@ data/parsed/                the 21 Parquet tables, partitioned by Congress
 data_processing/            download (bulk_bill_download.sh, fetch_congress.py) and Spark ETL (parsers.py)
 notebooks/baselines/        data loading, leak-free graphs, models, training and evaluation
 notebooks/baselines_results/   saved 3-seed baseline results
-notebooks/exploration/      the statistics and charts of notebook 02
+notebooks/exploration/      the statistics and charts of the data exploration notebook
 notebooks/improvements/     lineage memory, prefix training, rank map, the tour helpers, and saved results
 ```
