@@ -1,0 +1,64 @@
+# Predicting Bill Advancement and Cosponsorship with Graph Deep Learning
+
+CS224W final project (Fall 2026), Andrew Lawlor and Alex Rivas.
+
+We turn 20 years of U.S. Congress records (Congresses 108–118: about 154,000 bills and 1.9 million
+cosponsorships) into a leak-free temporal graph, and predict two things at the moment a bill is introduced:
+- **Cosponsor prediction:** who will cosponsor the bill in the next 30 days? (Recall@20)
+- **Bill advancement:** will it be reported out of committee within 180 days? (AUROC)
+
+**Result.** On cosponsor prediction, two additions take Recall@20 on the test Congress from 0.393 (best GNN
+baseline) to **0.459**:
+- a new edge type that links each bill to its own earlier versions;
+- training on every prefix of a bill's cosponsor sequence.
+
+On bill advancement, no model beat the strong baselines (AUROC 0.81–0.83).
+
+## Notebooks
+
+Run them in order in Google Colab. Each starts with the same two setup cells.
+
+| Notebook | What it shows | Time on a free Colab CPU |
+|---|---|---|
+| [`colab/01_data_parsing.ipynb`](colab/01_data_parsing.ipynb) | Downloads the raw data (GovInfo bulk files, Congress.gov API) and builds the 21 Parquet tables. Skips anything already in your Drive | seconds if the tables are there; ~2 h from scratch |
+| [`colab/02_data_exploration.ipynb`](colab/02_data_exploration.ipynb) | The charts that shaped the evaluation protocol, the baselines and the new edge type | a few minutes |
+| [`colab/03_baselines.ipynb`](colab/03_baselines.ipynb) | Heuristics, tabular models, PairMLP and three GNNs on both tasks | instant (saved results); ~45–60 min to re-run |
+| [`colab/04_improvements.ipynb`](colab/04_improvements.ipynb) | Lineage edges and prefix training (adopted), and two ideas that did not help | ~1–3 min; retraining optional |
+
+## Running in Colab
+
+The notebooks read the code and the data from a copy of this repository in your Google Drive.
+
+1. **Get the repository.** On GitHub, choose Code → Download ZIP and unzip it. The folder includes the parsed
+   data (`data/parsed/`, 176 MB).
+2. **Put it in your Drive.** Upload the folder to `My Drive/` and name it `cs224w-bill-cosponsor-prediction`
+   (the ZIP unpacks as `cs224w-bill-cosponsor-prediction-main`; rename it, or change `PROJECT_DIR` in the
+   notebooks). Google Drive for desktop is the fastest way to upload it.
+3. **Open a notebook in Colab.** Open it from Drive (right-click → Open with → Google Colaboratory), then
+   choose Runtime → Run all.
+   - The first cell asks for permission to mount your Drive.
+   - The second installs the tested package versions and restarts the runtime once. Choose Runtime → Run all
+     again after the restart.
+
+**Notebook 01 only needs a key if data is missing.** Get a free Congress.gov API key at
+<https://api.congress.gov/sign-up/> and add it as a Colab secret named `CONGRESS_API_KEY` (key icon in the left
+sidebar).
+
+**No GPU is needed:** every model trains on CPU.
+
+**Running locally** instead: install Python 3.11+ and
+`pip install pandas==3.1.0 numpy==2.4.6 scipy==1.17.1 pyarrow==26.0.1 scikit-learn torch torch_geometric==2.8.1 matplotlib jupyterlab`,
+then open the notebooks from the repository. The setup cell detects that it is not in Colab and uses the local
+folder.
+
+## Repository
+
+```
+colab/                      the four notebooks
+data/parsed/                the 21 Parquet tables, partitioned by Congress
+data_processing/            download (bulk_bill_download.sh, fetch_congress.py) and Spark ETL (parsers.py)
+notebooks/baselines/        data loading, leak-free graphs, models, training and evaluation
+notebooks/baselines_results/   saved 3-seed baseline results
+notebooks/exploration/      the statistics and charts of notebook 02
+notebooks/improvements/     lineage memory, prefix training, rank map, the tour helpers, and saved results
+```

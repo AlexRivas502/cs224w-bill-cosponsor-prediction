@@ -5,7 +5,7 @@
 
 Source files are jupytext percent format. Two directives are expanded:
   # %% include _setup              -> the cells of colab/src/_setup.py (shared setup)
-  # %% include baseline_cells      -> every cell of tools/baselines_notebook/cells/*.py (the baselines notebook)
+  # %% include baseline_cells [-name ...]  -> the cells of tools/baselines_notebook/cells/*.py, minus -name files
 """
 import json
 import sys
@@ -41,8 +41,10 @@ def expand(cells):
             name = lines[0]
             if name == "_setup":
                 out += expand(parse((SRC / "_setup.py").read_text()))
-            elif name == "baseline_cells":
-                for i, f in enumerate(sorted(BASELINE_CELLS.glob("[0-9]*.py"))):
+            elif name.startswith("baseline_cells"):
+                skip = [w[1:] for w in name.split()[1:] if w.startswith("-")]   # e.g. "baseline_cells -95_experiments"
+                files = [f for f in sorted(BASELINE_CELLS.glob("[0-9]*.py")) if f.stem not in skip]
+                for i, f in enumerate(files):
                     cells_f = expand(parse(f.read_text()))
                     if i == 0 and cells_f and cells_f[0][0] == "markdown":
                         cells_f = cells_f[1:]          # the notebook's own title / how-to-run text
