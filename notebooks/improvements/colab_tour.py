@@ -1,4 +1,4 @@
-"""Helpers for the guided tour notebook colab/03_improvements.ipynb.
+"""Helpers for the guided tour notebook colab/04_improvements.ipynb.
 
 The notebook walks through the project's improvements: lineage memory (step A of the final model), prefix
 supervision (step B), and two instructive non-wins (the GraphGym design-space search and rank-transformed
@@ -203,7 +203,7 @@ def _stats_view(df: pd.DataFrame) -> pd.DataFrame:
 
 def show_lineage_stats(demo) -> None:
     live, cached = lineage_stats(demo)
-    show(_stats_view(cached), "Lineage edges per target Congress (saved by notebook 02, refit graphs of fold 117)")
+    show(_stats_view(cached), "Lineage edges per target Congress (refit graphs of fold 117)")
     same = all(np.allclose(live.loc[k].to_numpy(float), cached.loc[k].to_numpy(float), atol=1e-6) for k in live.index)
     print(f"\nRecomputed live for Congresses {', '.join(map(str, live.index))}: "
           + ("identical to the saved table." if same else "DIFFERS from the saved table (check the data)."))
