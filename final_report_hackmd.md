@@ -3,9 +3,9 @@
 Final Report · Stanford University CS224W - Machine Learning with Graphs, Fall 2026
 Andrew Lawlor (`adlawlor@stanford.edu`) · Alex Rivas (`alex502@stanford.edu`)
 
-> **Summary.** We turned 20 years of U.S. Congress records (Congresses 108-118, about 154,000 bills and 1.9 million cosponsorships) into a leak-free temporal graph and used it for two prediction tasks: will a bill advance out of committee, and who will cosponsor it next. We compared two very different approaches: graph neural networks that we trained for each task, and Kumo Relational, a pretrained relational foundation model that we used frozen, with labeled examples given in context.
+> **Abstract.** Which bills will move, and who will sign on next? We turn 20 years of U.S. Congress records (Congresses 108-118: about 154,000 bills and 1.9 million cosponsorships from Congress.gov) into a leak-free temporal graph and study two tasks on it: predicting whether a bill is reported out of committee within 180 days, and ranking which legislators will cosponsor a new bill. We split by whole Congresses and build each graph as of the prediction time, so no model sees the future. We compare domain heuristics, tabular models, three GNNs (HeteroSAGE, R-GCN and LightGCN-feat) and Kumo Relational, a pretrained relational foundation model used frozen through in-context learning.
 >
-> On cosponsor prediction, our three GNNs beat every heuristic by about 28%, but a model with no message passing got most of the way there. So we went looking for what the graph was missing. Many bills are reintroductions of earlier bills, and nothing in the graph connected them. A new relation linking each bill to its earlier versions, plus training on every prefix of a bill's cosponsor sequence, lifted Recall@20 on test Congress 117 from 0.393 to 0.459 (+0.066, about 17%). On bill advancement, nothing beat LightGCN-feat (AUROC 0.825), which itself only ties gradient-boosted trees on the bill's own features. Kumo Relational, with no task-specific training, roughly matched a prior-cosponsorship heuristic on a 50-bill sample of cosponsor prediction. Its advancement result on our label is still to come. Every choice for our trained models was made on validation Congresses only, and Congress 118 stays locked for one final scoring.
+> On cosponsor prediction, the GNNs beat the best heuristic by about 28% (Recall@20 of 0.393 against 0.307 on test Congress 117), though most of the gain comes from leak-free pair features rather than message passing. So we went looking for what the graph was missing. Many bills are reintroductions of earlier bills, and nothing in the graph connected them. A new relation linking each bill to its earlier versions, plus training on every prefix of a bill's cosponsor sequence, lifted Recall@20 from 0.393 to 0.459 (+0.066, about 17%). On bill advancement, gradient-boosted trees on the bill's own features (AUROC 0.820) match the best GNN (LightGCN-feat, 0.825), and none of our improvements beat it. Kumo Relational, with no task-specific training, trails the trained models on advancement (on a development version of the label, with our label still to come) and roughly matches a prior-cosponsorship heuristic on cosponsorship, but only once the legislator-sponsor relationship is supplied explicitly. Its ablations confirm that committee information drives advancement and prior collaboration drives cosponsorship, and expose evaluation pitfalls, including out-of-range features that reverse predictions and tied scores that inflate Recall@k. Every choice for our trained models was made on validation Congresses only, and Congress 118 stays locked for one final scoring.
 
 ---
 
@@ -127,7 +127,16 @@ All models share the same input encoders and output heads (Figure 6).
 
 ### 4.3 A different approach: Kumo Relational
 
-Kumo Relational [4, 5] is pretrained on many relational databases and predicts directly from the database tables, in the relational deep learning setting [11]. It is not trained on our data and does not use our encoders, heads or training recipe. It learns in context (in-context learning, ICL): at prediction time it receives a set of labeled examples (the context) along with the target rows, and conditions its prediction on them, with its weights left unchanged. Its main settings are the number of hops of related rows it reads around each target (`num_hops`) and the size and source of the labeled context. For cosponsor prediction, we frame each (legislator, bill) candidate as a row and supply pair features like the ones our models use. In the tables we call it "Kumo Relational (frozen, ICL)".
+Most models in this report learn by training: their weights are adjusted over many passes through labeled bills from earlier Congresses. Kumo Relational [4, 5] works differently. It is a foundation model pretrained once, on many relational databases, to recognize patterns that link rows across tables, in the relational deep learning setting [11]. It is not trained on our data and does not use our encoders, heads or training recipe. To apply it to a new task, we do not train it at all. Instead, at prediction time we hand it a set of labeled examples, the *context*, alongside the rows we want it to score, and it conditions its prediction on them. This is the same idea as giving a large language model a few worked examples in its prompt before asking a new question, applied to a database instead of text. The model's weights never change. Only its inputs do.
+
+Figure 7 shows how this works for bill advancement. (1) The context is a set of bills from earlier Congresses whose outcomes are known. Each is labeled as advanced or stalled, and each comes with its own related rows (sponsor, cosponsors, committee referrals and actions). (2) For each test bill, whose outcome is unknown, the model reads its relational neighborhood in our database. At one hop this is the bill's own sponsor, cosponsorships, committee referrals and day-0 actions. At two hops it also reaches the sponsor's earlier bills, the cosponsors' other bills and the committee's past bills. The setting `num_hops` controls how far out the model reads, and, as for every model in this report, only rows dated on or before the bill's introduction are visible. (3) The frozen model compares the test bill and its neighborhood with the labeled context and outputs a probability that the bill advances. Scoring every test bill this way produces a ranked watch list, evaluated with the same metrics as the trained models.
+
+![Figure 7](https://hackmd.io/_uploads/ByqoKrOlmx.png)
+
+
+*Figure 7: How Kumo Relational predicts bill advancement with in-context learning. Labeled context bills (1) and the test bill's relational neighborhood up to `num_hops` (2) are given to the frozen, pretrained model (3), which scores the test bill. Changing the context changes the prediction, but the weights never change. The score shown is illustrative, not a real prediction.*
+
+This design has practical consequences that shape our experiments. Because the prediction depends on the context, the choice of context matters. Its size, which Congresses it comes from and which bills are sampled all change the scores, so we report results averaged over several context samples. And because nothing is trained, Kumo Relational is quick to apply to a new question, but it cannot specialize to our data the way a trained model can. It therefore serves as a reference point: how far a general-purpose relational model gets on Congress.gov data without any task-specific training. For cosponsor prediction, we frame each (legislator, bill) candidate as a row and supply pair features like the ones our models use. In the tables we call it "Kumo Relational (frozen, ICL)".
 
 We tuned Kumo's few settings (hops, context size, which tables to include) on Congress 117 itself, so its Congress 117 numbers are, if anything, optimistic. Congress 118 is its clean test.
 
@@ -199,19 +208,19 @@ We kept one rule throughout: validation decides, test is only reported.
 
 The base rate moves a lot between Congresses: 8.7% in Congress 115, 4.1% in validation Congress 116, 2.8% in test Congress 117 and 4.4% in Congress 118. This is why AUROC is our headline metric, and why we read AP against each Congress's own positive rate.
 
-![Figure 7](https://hackmd.io/_uploads/SktTOPOlXx.png)
+![Figure 8](https://hackmd.io/_uploads/SktTOPOlXx.png)
 
 
-*Figure 7: Share of uncensored law-capable bills reported out of committee within 180 days, by Congress and chamber (95% intervals).*
+*Figure 8: Share of uncensored law-capable bills reported out of committee within 180 days, by Congress and chamber (95% intervals).*
 
 ### 5.2 Baselines and why they fit this task
 
 Committees are the gatekeepers, and the committee a bill lands in sets its odds. In the training Congresses, the report rate by first committee runs from 0.3% (Senate Agriculture, Nutrition, and Forestry) and 0.5% (Senate Finance) up to 23.5% (House Science, Space, and Technology), against 6.3% overall. That made the committee report rate our first heuristic, and each committee's historical rate a feature for every learned model.
 
-![Figure 8](https://hackmd.io/_uploads/ryvROvdeme.png)
+![Figure 9](https://hackmd.io/_uploads/ryvROvdeme.png)
 
 
-*Figure 8: Share of bills reported within 180 days by first committee of referral (training Congresses 109-115, committees with 300+ bills).*
+*Figure 9: Share of bills reported within 180 days by first committee of referral (training Congresses 109-115, committees with 300+ bills).*
 
 | Model | Why it is a sensible baseline for advancement |
 |---|---|
@@ -293,7 +302,7 @@ Kumo's natural counterpart here is gradient-boosted trees: both see the bill's t
 | + sponsors, cosponsors and committees | 0.636 | 0.128 |
 | All tables | 0.698 | 0.320 |
 
-Bill attributes and legislator links alone give chance-level performance. Committee referrals are the most valuable single table, and committees together with day-0 actions are far better than either alone. This mirrors Figure 8 and Section 5.3: committee information is central to advancement. (Part of the committee table's value may come from the late referrals mentioned in the setup.) With 5 context samples, the full configuration averaged AUROC 0.671 ± 0.023 (a t-interval over the 5 context samples) and AP 0.271, against a random AP of 0.080. That is below the committee report rate on our label (0.726), although on a different label.
+Bill attributes and legislator links alone give chance-level performance. Committee referrals are the most valuable single table, and committees together with day-0 actions are far better than either alone. This mirrors Figure 9 and Section 5.3: committee information is central to advancement. (Part of the committee table's value may come from the late referrals mentioned in the setup.) With 5 context samples, the full configuration averaged AUROC 0.671 ± 0.023 (a t-interval over the 5 context samples) and AP 0.271, against a random AP of 0.080. That is below the committee report rate on our label (0.726), although on a different label.
 
 We also tried what the notebook called a fine-tuned Kumo, fit on Congresses 108-114. On a closer look, `fit()` only caches in-context examples, no optimizer exists, and none of the model's 835 weight tensors changed. So it was ICL with a larger, unbalanced context, not training, and we do not report it as fine-tuning.
 
@@ -305,10 +314,10 @@ We also tried what the notebook called a fine-tuned Kumo, fit on Congresses 108-
 
 We picked the prediction time and window from how support arrives. 41.6% of cosponsorships are original cosponsors on day 0, which we give the model as input. 62.0% are in by day 30 and 87.2% by day 180. So we predict at introduction who joins in days 1 to 30, the month in which most of the remaining early support arrives.
 
-![Figure 9](https://hackmd.io/_uploads/S1_JKPuxXl.png)
+![Figure 10](https://hackmd.io/_uploads/S1_JKPuxXl.png)
 
 
-*Figure 9: Cumulative share of cosponsorships by days since introduction, Congresses 108-118 (original cosponsors count as day 0).*
+*Figure 10: Cumulative share of cosponsorships by days since introduction, Congresses 108-118 (original cosponsors count as day 0).*
 
 **Metric: Recall@20 (headline), plus Recall@10 and NDCG@20.**
 - Recall@20 is the share of a bill's true new cosponsors in the model's top 20, a realistic shortlist for staff deciding whom to contact.
@@ -320,10 +329,10 @@ We picked the prediction time and window from how support arrives. 41.6% of cosp
 
 Two patterns hold in every Congress. 76.6% of cosponsorships are same-party (from 69.7% in Congress 108 to 82.6% in Congress 117), and 54.7% come from someone who already backed the same sponsor earlier in that Congress. These gave us our heuristics: party plus popularity, sponsor history, and their "+ current Congress" versions.
 
-![Figure 10](https://hackmd.io/_uploads/B1NxKwOgQe.png)
+![Figure 11](https://hackmd.io/_uploads/B1NxKwOgQe.png)
 
 
-*Figure 10: Share of cosponsorships where the cosponsor shares the sponsor's party, and where they already backed this sponsor earlier in the Congress.*
+*Figure 11: Share of cosponsorships where the cosponsor shares the sponsor's party, and where they already backed this sponsor earlier in the Congress.*
 
 | Model | Why it is a sensible baseline for cosponsor prediction |
 |---|---|
@@ -340,10 +349,10 @@ Two patterns hold in every Congress. 76.6% of cosponsorships are same-party (fro
 
 Every Congress brings 9.5% to 19.3% legislators who have never appeared in our data. In test Congress 117 they are 13.9% of members and make 11.5% of cosponsorships. This is why we build legislators from features rather than ID embeddings, and why SVD, which cannot score unseen legislators, is only a reference point.
 
-![Figure 11](https://hackmd.io/_uploads/HkmbtDOg7g.png)
+![Figure 12](https://hackmd.io/_uploads/HkmbtDOg7g.png)
 
 
-*Figure 11: Share of active legislators who are new to the data, and share of their Congress's cosponsorships they make.*
+*Figure 12: Share of active legislators who are new to the data, and share of their Congress's cosponsorships they make.*
 
 ### 6.3 Results
 
@@ -423,10 +432,10 @@ Prior cosponsorships drive the top of the ranking: removing them causes the larg
 
 Put side by side on validation Congress 116 (10 seeds), the numbers tell a simple story. The heuristics reach 0.204 to 0.288. PairMLP, with no message passing, reaches 0.366. The three GNNs add only +0.004 to +0.007 on top (0.370 to 0.374). Kumo Relational told the same story from the other side: once it had the pair features, a second hop of graph made it worse. So the question for the rest of the project became: what information is the graph not giving the model?
 
-![Figure 12](https://hackmd.io/_uploads/HkeQtvOe7e.png)
+![Figure 13](https://hackmd.io/_uploads/HkeQtvOe7e.png)
 
 
-*Figure 12: Cosponsor Recall@20 on validation Congress 116 for heuristics, PairMLP and the three GNNs (dots are individual seeds).*
+*Figure 13: Cosponsor Recall@20 on validation Congress 116 for heuristics, PairMLP and the three GNNs (dots are individual seeds).*
 
 On advancement, gradient-boosted trees on the bill's own features matched every GNN. We tried eight ideas across both tasks, in three rounds, and report each against the best baseline chosen on validation with 10 seeds (HeteroSAGE for cosponsor prediction, LightGCN-feat for advancement). During development the advancement reference was R-GCN (Section 5.3). Two ideas were adopted. We describe those in detail and the rest briefly, though the failures taught us as much.
 
@@ -434,17 +443,17 @@ On advancement, gradient-boosted trees on the bill's own features matched every 
 
 **Motivation.** We went back to the data, looking for a strong signal the models could not see. Many new bills are reintroductions: in the training Congresses, 46% to 62% of new bills have a close title match (cosine 0.5 or more) among the same chamber's bills of the three previous Congresses, and 24% to 35% reuse an earlier title word for word. Yet no edge connected a bill to its earlier version, which reached it only indirectly, through the sponsor. Political scientists know reintroduction well [18, 19], but our graph was hiding it.
 
-![Figure 13](https://hackmd.io/_uploads/SyRmFv_xQx.png)
+![Figure 14](https://hackmd.io/_uploads/SyRmFv_xQx.png)
 
 
-*Figure 13: Share of new bills with a predecessor among the same chamber's bills of the previous three Congresses (training Congresses 109-115).*
+*Figure 14: Share of new bills with a predecessor among the same chamber's bills of the previous three Congresses (training Congresses 109-115).*
 
 And the predecessor's supporters come back: among bills with a predecessor, 44% to 52% of the new bill's cosponsors had sponsored or cosponsored one of its predecessors, against 7% to 8% for random same-chamber history bills.
 
-![Figure 14](https://hackmd.io/_uploads/r1ONYPOxml.png)
+![Figure 15](https://hackmd.io/_uploads/r1ONYPOxml.png)
 
 
-*Figure 14: Share of a new bill's cosponsors who sponsored or cosponsored one of its predecessors, compared with random same-chamber history bills (shuffled control).*
+*Figure 15: Share of a new bill's cosponsors who sponsored or cosponsored one of its predecessors, compared with random same-chamber history bills (shuffled control).*
 
 **How the edges are built.** For each new bill we add a new relation, *history bill to new bill* ("precedes"):
 - Candidates: same chamber, three previous Congresses only.
@@ -453,12 +462,12 @@ And the predecessor's supporters come back: among bills with a predecessor, 44% 
 
 The relation only points from finished history bills to the new bill, uses only the title as introduced, and the TF-IDF is fitted on training Congresses only, so it is leak-free (asserted in code, and the perturbation test passes).
 
-Figure 15 is the graph of Figure 5 with the new relation added. In Congress 117 it adds 18,661 edges, and 9,017 of the 15,242 target bills (59%) get at least one predecessor. Like every other target edge, it only points into the new bill.
+Figure 16 is the graph of Figure 5 with the new relation added. In Congress 117 it adds 18,661 edges, and 9,017 of the 15,242 target bills (59%) get at least one predecessor. Like every other target edge, it only points into the new bill.
 
-![Figure 15](https://hackmd.io/_uploads/HJoSYw_xXg.png)
+![Figure 16](https://hackmd.io/_uploads/HJoSYw_xXg.png)
 
 
-*Figure 15: The leak-free graph of Figure 5 with the new lineage edges (purple), from earlier versions of a bill to the new bill.*
+*Figure 16: The leak-free graph of Figure 5 with the new lineage edges (purple), from earlier versions of a bill to the new bill.*
 
 **How the model reads them.** The relation is not mixed into the normal propagation. A small module on top of LightGCN-feat reads it in two ways:
 1. Attention over predecessors. Each predecessor is encoded from its node features (including whether it advanced and how many cosponsors it ended with) and the edge features. The new bill attends over its predecessors and a learned "no predecessor" slot, and adds the result to its embedding. A predecessor's outcome thus travels *inside the message*, as in retrieval-augmented models [20, 21].
@@ -490,12 +499,12 @@ Lineage adds about +0.04 *whether or not* the model passes messages, and message
 
 For advancement, the predecessor's outcome looked just as promising. In the training Congresses, 28.6% of new bills whose predecessor was reported advance themselves, against 3.9% when no predecessor was reported and 6.6% for bills with no predecessor at all.
 
-![Figure 16](https://hackmd.io/_uploads/B1u8tvOeXe.png)
+![Figure 17](https://hackmd.io/_uploads/B1u8tvOeXe.png)
 
 
-*Figure 16: Share of new bills reported within 180 days, by what happened to their predecessors (training Congresses 109-115, 95% intervals).*
+*Figure 17: Share of new bills reported within 180 days, by what happened to their predecessors (training Congresses 109-115, 95% intervals).*
 
-But on advancement the same module did not help on validation (0.800 against 0.804 for LightGCN-feat), despite Figure 16. Section 7.5 comes back to this.
+But on advancement the same module did not help on validation (0.800 against 0.804 for LightGCN-feat), despite Figure 17. Section 7.5 comes back to this.
 
 ### 7.3 Checking the flat hyperparameter surface
 
@@ -511,10 +520,10 @@ In the same round we tried rank-transformed features. Real tables are skewed and
 
 **Motivation.** A bill's cosponsor list is a sequence in time. Graph generative models such as GraphRNN [24] train on *every prefix* of a sequence, while our models used each training bill once, at day 0. But support keeps arriving: in the training Congresses, 35% of bills gain at least one cosponsor in the 30 days after introduction, and 30%, 28% and 24% still gain one in the 30 days after day 7, 14 and 30. Every later day is a fresh example of the same question.
 
-![Figure 17](https://hackmd.io/_uploads/BJQDtwug7e.png)
+![Figure 18](https://hackmd.io/_uploads/BJQDtwug7e.png)
 
 
-*Figure 17: New cosponsors per bill by window after introduction (left), and share of bills that gain at least one cosponsor in the 30 days after each prefix day (right), training Congresses 109-115.*
+*Figure 18: New cosponsors per bill by window after introduction (left), and share of bills that gain at least one cosponsor in the 30 days after each prefix day (right), training Congresses 109-115.*
 
 **How it works.** Each training bill now gives one example per prefix day *t* in {0, 7, 14, 30}: given everything known at day *t*, who joins in (*t*, *t*+30]? Each example is built with the same leak-free code as day 0: target edges and current-Congress pair features stop at day *t*, members who already joined leave the pool, and censored or empty prefixes are dropped.
 
