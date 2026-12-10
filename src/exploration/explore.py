@@ -62,7 +62,8 @@ def _fig(w: float = 7.5, h: float = 3.4, ncols: int = 1):
 def _title(ax, title: str, subtitle: str | None = None) -> None:
     ax.set_title(title, pad=18 if subtitle else 6)
     if subtitle:
-        ax.text(0, 1.02, subtitle, transform=ax.transAxes, fontsize=8.5, color=INK2, va="bottom")
+        ax.annotate(subtitle, xy=(0, 1), xycoords="axes fraction", xytext=(0, 4), textcoords="offset points",
+                    fontsize=8.5, color=INK2, va="bottom")      # a fixed gap in points, whatever the chart height
 
 
 def _pct(ax, axis: str = "y", decimals: int = 0) -> None:
@@ -91,11 +92,15 @@ def _wilson(k, n, z: float = 1.96):
     return c - h, c + h
 
 
-def show(fig) -> None:
-    """Display a figure inline (notebook) and close it; headless runs only close it."""
+def show(fig, dpi: int = 220) -> None:
+    """Display a figure inline at twice the screen resolution (sharp on high-DPI screens) and close it; headless
+    runs only close it."""
     if "ipykernel" in sys.modules:
-        from IPython.display import display
-        display(fig)
+        import io
+        from IPython.display import Image, display
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=dpi, bbox_inches="tight", facecolor="white")
+        display(Image(data=buf.getvalue(), retina=True))
     plt.close(fig)
 
 
@@ -293,12 +298,12 @@ def plot_censoring_by_month(df: pd.DataFrame, info: dict):
     m0 = info["last20_start_month"]
     ax.annotate("", xy=(24.4, n.max() * 1.02), xytext=(m0 - 0.4, n.max() * 1.02),
                 arrowprops=dict(arrowstyle="<->", color=INK2, lw=1))
-    ax.text((m0 + 24) / 2, n.max() * 1.06, f"last 20% of introductions (test slice of a within-Congress split):\n"
-                                         f"{info['last20_cens180_116_118']:.0%} censored for Task 2 in 116-118 "
-                                         f"({info['last20_cens180']:.0%} over 108-118)", ha="right", fontsize=8, color=INK2)
+    ax.text((m0 + 24.4) / 2, n.max() * 1.06, f"last 20% of introductions\n(the test slice of a within-Congress split):\n"
+                                           f"{info['last20_cens180_116_118']:.0%} censored for Task 2 in 116-118",
+            ha="center", va="bottom", fontsize=8, color=INK2)
     ax.set_xticks(range(1, 25))
     ax.set_xlim(0.4, 24.6)
-    ax.set_ylim(0, n.max() * 1.35)
+    ax.set_ylim(0, n.max() * 1.45)
     ax.grid(axis="x", visible=False)
     ax.set_xlabel("month of the Congress in which the bill was introduced")
     ax.set_ylabel("law-capable bills (thousands,\npooled over 108-118)")
@@ -432,12 +437,13 @@ def activity_distribution(corpus) -> tuple[pd.Series, pd.Series, dict]:
 def plot_activity_distribution(leg: pd.Series, deg: pd.Series, info: dict):
     fig, (a1, a2) = _fig(9.0, 3.4, 2)
     a1.hist(leg.to_numpy(), bins=np.arange(0, leg.max() + 50, 50), color=BLUE, edgecolor="white", linewidth=0.6)
-    top = a1.get_ylim()[1]
+    top = a1.get_ylim()[1] * 1.22                  # headroom so the labels sit above the bars
+    a1.set_ylim(0, top)
     for q, lab, ha, y in (("leg_p10", "10th pct", "right", 0.97), ("leg_median", "median", "left", 0.97),
                           ("leg_p90", "90th pct", "left", 0.80)):
         a1.axvline(info[q], color=INK, lw=1, ls="--")
         a1.text(info[q] + (12 if ha == "left" else -12), top * y, f"{lab}\n{info[q]:.0f}", fontsize=7.5, color=INK2,
-                va="top", ha=ha)
+                va="top", ha=ha, bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
     a1.set_xlim(0, float(leg.quantile(0.998)))
     a1.text(0.98, 0.5, f"max {info['leg_max']:,}\n(axis cut at the\n99.8th percentile)", transform=a1.transAxes,
             ha="right", fontsize=7.5, color=INK2)
@@ -697,7 +703,8 @@ def plot_predecessor_outcome(df: pd.DataFrame):
     ax.bar(x, df.rate, 0.6, color=[LIGHT, BLUE, ORANGE], yerr=[df.rate - df.lo, df.hi - df.rate],
            error_kw=dict(ecolor=INK, capsize=3, lw=1))
     for xx, (name, r) in zip(x, df.iterrows()):
-        ax.text(xx, r.hi + 0.004, f"{r.rate:.1%}\n({int(r.bills):,} bills)", ha="center", fontsize=8, color=INK2)
+        ax.annotate(f"{r.rate:.1%}\n({int(r.bills):,} bills)", xy=(xx, r.hi), xytext=(0, 4), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=8, color=INK2)
     ax.set_xticks(x, ["no predecessor", "predecessor(s),\nnone reported", "a predecessor\nwas reported"])
     ax.grid(axis="x", visible=False)
     ax.set_ylim(0, float(df.hi.max()) * 1.35)

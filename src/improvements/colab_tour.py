@@ -49,6 +49,12 @@ def setup_display() -> None:
     pd.set_option("display.width", 220)
     pd.set_option("display.max_columns", 30)
     pd.set_option("display.max_colwidth", 90)
+    try:                                            # sharp charts on high-DPI screens (Colab and Jupyter)
+        from IPython import get_ipython
+        if get_ipython() is not None:
+            get_ipython().run_line_magic("config", "InlineBackend.figure_formats = ['retina']")
+    except Exception:
+        pass
 
 
 def show(obj, title: str | None = None) -> None:
