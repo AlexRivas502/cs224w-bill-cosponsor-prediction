@@ -1,0 +1,14 @@
+{
+ "timing_s": {
+  "data": 11.06,
+  "graphs + features": 68.7,
+  "checks": 4.11,
+  "heuristics": 18.6,
+  "G1 HeteroSAGE": 2753.85,
+  "G2 R-GCN": 667.54,
+  "G3 LightGCN-feat": 1771.42,
+  "PairMLP": 316.84,
+  "tabular models": 83.36,
+  "holdout 118": 8059.75
+ }
+}
