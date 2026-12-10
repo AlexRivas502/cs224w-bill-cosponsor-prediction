@@ -131,6 +131,23 @@ def _all_cosp(corpus) -> pd.DataFrame:
 
 
 # === A. The data at a glance =========================================================================================
+def raw_counts(parsed: Path) -> pd.DataFrame:
+    """Rows in the parsed tables before any filtering (Congresses 108-118), next to what the project keeps."""
+    b = pd.read_parquet(Path(parsed) / "bills.parquet", columns=["bill_id", "bill_type", "congress"])
+    c = pd.read_parquet(Path(parsed) / "bill_cosponsors.parquet", columns=["bill_id", "withdrawn_date", "congress"])
+    for d in (b, c):
+        d["congress"] = d["congress"].astype(int)
+    b, c = b[b.congress.isin(CONGRESSES)], c[c.congress.isin(CONGRESSES)]
+    law = set(b.bill_id[b.bill_type.str.upper().isin(["HR", "S", "HJRES", "SJRES"])])
+    kept = c[c.withdrawn_date.isna() & c.bill_id.isin(law)]
+    df = pd.DataFrame({"bills (all types)": b.groupby("congress").size(),
+                       "law-capable bills (kept)": b[b.bill_id.isin(law)].groupby("congress").size(),
+                       "cosponsorships (all)": c.groupby("congress").size(),
+                       "active, on law-capable bills (kept)": kept.groupby("congress").size()}).loc[CONGRESSES]
+    df.loc["total"] = df.sum()
+    return df.astype(int)
+
+
 def volume(corpus) -> pd.DataFrame:
     """Per Congress: law-capable bills, cosponsorships on them, and cosponsorships per bill."""
     b = corpus.BL.groupby("congress").size()
