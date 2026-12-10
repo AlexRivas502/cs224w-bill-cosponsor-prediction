@@ -1,0 +1,65 @@
+{
+ "config": {
+  "mode": "simple",
+  "tasks": [
+   "t1",
+   "t2"
+  ],
+  "t0_list": [
+   0
+  ],
+  "t1_protocols": [
+   "stream"
+  ],
+  "plain_models": [
+   "hetero_sage"
+  ],
+  "models": [
+   "hetero_sage",
+   "rgcn",
+   "lightgcn",
+   "pair_mlp"
+  ],
+  "heuristics": true,
+  "tabular_refs": true,
+  "tab_sup_start": 109,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "device": "cuda",
+  "threads": 32,
+  "locked_118": false,
+  "folds_only": [],
+  "run_search": false,
+  "rolling_config": "apriori",
+  "allow_contaminated": false,
+  "use_title": true,
+  "H": 3,
+  "quick": false,
+  "verbose": true,
+  "cache_dir": null
+ },
+ "folds": [
+  117
+ ],
+ "timing_s": {
+  "data": 11.06,
+  "graphs + features": 68.7,
+  "checks": 4.11,
+  "heuristics": 18.6,
+  "G1 HeteroSAGE": 2753.85,
+  "G2 R-GCN": 667.54,
+  "G3 LightGCN-feat": 1771.42,
+  "PairMLP": 316.84,
+  "tabular models": 83.36
+ }
+}
