@@ -1,0 +1,29 @@
+{
+ "congress": 117,
+ "window": [
+  114,
+  115,
+  116
+ ],
+ "nodes": {
+  "leg": 1452,
+  "hbill": 42220,
+  "comm": 41,
+  "tbill": 15242
+ },
+ "edges": {
+  "leg__sponsors__hbill": 42220,
+  "leg__cosp_orig__hbill": 228331,
+  "leg__cosp_later__hbill": 315629,
+  "hbill__referred__comm": 52596,
+  "hbill__rev_sponsors__leg": 42220,
+  "hbill__rev_cosp_orig__leg": 228331,
+  "hbill__rev_cosp_later__leg": 315629,
+  "comm__rev_referred__hbill": 52596,
+  "leg__sponsors_t__tbill": 15231,
+  "leg__cosp_t__tbill": 81018,
+  "comm__referred_t__tbill": 19175
+ },
+ "lineage_edges": 18661,
+ "target_bills_with_predecessor": 9017
+}
