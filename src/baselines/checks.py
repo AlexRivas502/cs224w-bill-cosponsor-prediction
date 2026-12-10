@@ -109,7 +109,7 @@ def check_t2_plain(graph, corpus: Corpus, k: int, H: int) -> dict:
         assert et[0] != "tbill", f"{et} has a tbill source"
     for et in TARGET_RELS:
         assert et[2] == "tbill"
-    hc = set(np.unique(graph["hbill"].congress.numpy()).tolist())
+    hc = set(np.unique(graph["hbill"].congress.cpu().numpy()).tolist())
     assert k not in hc and hc <= set(hist_window(k, H))
     check_windowed_reads(corpus, k, H)
     return dict(hbill_congresses=sorted(hc), target_rels=[e[1] for e in TARGET_RELS])
@@ -192,7 +192,7 @@ def truncation_test(corpus: Corpus, k: int, t0: int, H: int = 3, days=None, titl
         gt = build_graph(tc, k, t0, H, title)
         tpos = np.flatnonzero(sel)
         for et in TARGET_RELS:
-            ef, et_ = gf[et].edge_index.numpy(), gt[et].edge_index.numpy()
+            ef, et_ = gf[et].edge_index.cpu().numpy(), gt[et].edge_index.cpu().numpy()
             a = sorted(map(tuple, ef[:, np.isin(ef[1], tpos)].T))
             bb = sorted(map(tuple, et_[:, np.isin(et_[1], tpos)].T))
             assert a == bb, f"target edges {et} change under truncation at day {D}"

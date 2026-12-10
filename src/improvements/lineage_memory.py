@@ -265,7 +265,8 @@ def get_lineage(graph, ctx_key: tuple, K_lin: int = 3, tau: float = 0.5, max_exa
     attr = "_lin_shuf" if shuffle else "_lin"
     params = (ctx_key, int(K_lin), float(tau), int(max_exact), bool(shuffle))
     lin = getattr(graph, attr, None)
-    if lin is None or lin.get("params") != params:
+    stale = lin is not None and lin["ptr"].device != graph["leg"].x.device   # cached on CPU, graph moved to a GPU
+    if lin is None or stale or lin.get("params") != params:
         lin = build_lineage(graph, _CTX[ctx_key], K_lin, tau, max_exact, shuffle)
         lin["params"] = params
         setattr(graph, attr, lin)
@@ -520,8 +521,8 @@ def describe_lineage(data, congresses, K_lin: int = 3, tau: float = 0.5, max_exa
         g = data.graphs[k]
         lin = get_lineage(g, key, K_lin, tau, max_exact, False)
         lineage_check(g)
-        e = lin["eattr"].numpy()
-        dst = lin["dst_tbill"].numpy()
+        e = lin["eattr"].cpu().numpy()
+        dst = lin["dst_tbill"].cpu().numpy()
         nb = lin["n_tbill"]
         ex = np.bincount(dst[e[:, 1] > 0], minlength=nb) > 0 if len(dst) else np.zeros(nb, bool)
         hp = lin["has_pred"]

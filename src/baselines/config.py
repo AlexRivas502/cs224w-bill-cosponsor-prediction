@@ -287,7 +287,7 @@ def config_dict(obj: Any) -> dict:
 def apply_env_overrides(cfg: RunConfig) -> RunConfig:
     """Headless-runner overrides: BASELINES_MODE, BASELINES_QUICK (1/0), BASELINES_THREADS, BASELINES_MODELS
     (comma list), BASELINES_TASKS (comma list), BASELINES_T0 (comma list), BASELINES_PROTOCOLS (comma list),
-    BASELINES_SEEDS (comma list), BASELINES_FOLDS (comma list, rolling mode only).
+    BASELINES_SEEDS (comma list), BASELINES_FOLDS (comma list, rolling mode only), BASELINES_DEVICE.
     Unset variables leave the notebook's values unchanged."""
     import os
     env = os.environ
@@ -298,6 +298,8 @@ def apply_env_overrides(cfg: RunConfig) -> RunConfig:
         kw["quick"] = env["BASELINES_QUICK"] not in ("0", "false", "False", "")
     if env.get("BASELINES_THREADS"):
         kw["threads"] = int(env["BASELINES_THREADS"])
+    if env.get("BASELINES_DEVICE"):
+        kw["device"] = env["BASELINES_DEVICE"]          # "cpu" | "cuda" | "cuda:0" ...
     for var, name, conv in (("BASELINES_MODELS", "models", str), ("BASELINES_TASKS", "tasks", str),
                             ("BASELINES_T0", "t0_list", int), ("BASELINES_PROTOCOLS", "t1_protocols", str),
                             ("BASELINES_SEEDS", "seeds", int), ("BASELINES_FOLDS", "folds_only", int)):

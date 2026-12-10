@@ -287,9 +287,9 @@ def fit_rank_mappers(graphs: dict, sup_congresses, mode: str, ind_from=None) -> 
     assert all(k in graphs for k in sup + ind)
     out = {}
     for t in NODE_TYPES:
-        arrs = [graphs[k][t].x.numpy() for k in sup]
+        arrs = [graphs[k][t].x.cpu().numpy() for k in sup]
         names = list(graphs[sup[0]].feature_names[t])
-        ind_arrs = [graphs[k][t].x.numpy() for k in ind] if spec["indicators"] else None
+        ind_arrs = [graphs[k][t].x.cpu().numpy() for k in ind] if spec["indicators"] else None
         m = RankMapper(indicators=spec["indicators"], rank_title=spec["rank_title"], indicator_arrays=ind_arrs)
         m.fit(arrs, sup, names)
         m.ind_from = tuple(ind)
@@ -319,7 +319,7 @@ def _patched_fit_node_standardizers(graphs: dict, sup_congresses) -> dict:
     assert mode in RM_MODES, "rank mappers are only built inside use_normalizer(<rm mode>)"
     for k, g in graphs.items():
         for t in NODE_TYPES:
-            assert np.isfinite(g[t].x.numpy()).all(), f"non-finite raw x ({t}, Congress {k})"
+            assert np.isfinite(g[t].x.cpu().numpy()).all(), f"non-finite raw x ({t}, Congress {k})"
     return fit_rank_mappers(graphs, list(sup_congresses), mode, _STATE["ind_from"])
 
 
@@ -829,8 +829,8 @@ def diagnostics(data, corpus, phi_val_stride: int = 7) -> pd.DataFrame:
 
     raw = {k: build_graph(corpus, k, data.t0, data.H, data.title) for k in sup + [ev]}   # built once, not per type
     for t in NODE_TYPES:
-        Xs = np.vstack([raw[k][t].x.numpy() for k in sup])
-        Xv = raw[ev][t].x.numpy()
+        Xs = np.vstack([raw[k][t].x.cpu().numpy() for k in sup])
+        Xv = raw[ev][t].x.cpu().numpy()
         add(t, data.stds[t], Xs.astype(np.float64), Xv.astype(np.float64))
     del raw
     if data.phi_mapper is not None:
@@ -877,8 +877,8 @@ def tabular_check(data, corpus, fold: int = 117, seeds=(0, 1, 2)) -> tuple[list[
     p = fold_plan(fold)
     sup, ev = list(p["sup_val"]), p["val"]
     assert tuple(data.fit_congresses) == tuple(sup) and ev in data.congresses
-    raw = {k: build_graph(corpus, k, data.t0, data.H, data.title)["tbill"].x.numpy() for k in sup + [ev]}
-    rm = {k: data.graphs[k]["tbill"].x.numpy() for k in sup + [ev]}
+    raw = {k: build_graph(corpus, k, data.t0, data.H, data.title)["tbill"].x.cpu().numpy() for k in sup + [ev]}
+    rm = {k: data.graphs[k]["tbill"].x.cpu().numpy() for k in sup + [ev]}
     F = raw[ev].shape[1]
     variants = {"raw": (raw, None), "rm": (rm, None), "rm_noind": (rm, F)}
     y_tr = np.concatenate([data.t2[k]["y"] for k in sup])

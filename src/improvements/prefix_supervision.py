@@ -431,11 +431,11 @@ def _check_examples(corpus, k: int, t: int, raw, bl, data0) -> dict:
     for rel in TARGET_RELS:
         e = raw[rel]
         assert bool((e.edge_day <= e.cut_day).all()), f"{rel} edge dated after its cutoff"
-        dst = e.edge_index[1].numpy()
-        assert np.array_equal(e.cut_day.numpy(), raw.tbill_day[dst] + t), f"{rel} cut_day != intro + t"
+        dst = e.edge_index[1].cpu().numpy()
+        assert np.array_equal(e.cut_day.cpu().numpy(), raw.tbill_day[dst] + t), f"{rel} cut_day != intro + t"
     # d. independent pandas recount of x_b
     names = list(raw.feature_names["tbill"])
-    x = raw["tbill"].x.numpy()
+    x = raw["tbill"].x.cpu().numpy()
     tc = np.asarray(raw.tbill_codes)
     c = corpus.cosp
     m = (c.lag_days <= t).to_numpy() & (corpus.leg_index.get_indexer(c.bioguide_id) >= 0)
@@ -448,7 +448,7 @@ def _check_examples(corpus, k: int, t: int, raw, bl, data0) -> dict:
     assert np.array_equal(x[:, names.index("has_referral_t0")] > 0.5, nr > 0), "has_referral_t0 recount differs"
     raw0 = build_graph(corpus, k, 0, data0.H, data0.title)          # cached day-0 raw graph of the FoldData
     assert np.array_equal(np.asarray(raw0.tbill_codes), tc)
-    assert bool((x[:, names.index("log_cosp_t0")] >= raw0["tbill"].x.numpy()[:, names.index("log_cosp_t0")]).all())
+    assert bool((x[:, names.index("log_cosp_t0")] >= raw0["tbill"].x.cpu().numpy()[:, names.index("log_cosp_t0")]).all())
     # f. names
     for nt, nm in raw.feature_names.items():
         assert_allowed(nm)

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import os
 import io
 import json
 import sys
@@ -744,7 +745,8 @@ def retrain_rank_map(corpus, seeds, quick: bool, threads: int) -> pd.DataFrame:
     rank_map.run_val, and compare with the cached z-score and rank-map runs on the same seeds."""
     import improvements.rank_map as RM
     from baselines import config
-    cfg = config.RunConfig(mode="simple", tasks=("t2",), seeds=tuple(seeds), threads=threads, quick=quick)
+    cfg = config.RunConfig(mode="simple", tasks=("t2",), seeds=tuple(seeds), threads=threads, quick=quick,
+                           device=os.environ.get("BASELINES_DEVICE", "cpu"))
     rows = []
     cached = results("rank_map")
     for s in seeds:
