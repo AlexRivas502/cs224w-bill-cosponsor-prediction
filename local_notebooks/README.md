@@ -9,7 +9,7 @@ section below; it needs its own environment).
 ## Environment (conda)
 
 Create a conda environment with Python 3.11 (the version every result in the project was produced with; 3.12 or
-3.13 also work, 3.14 does not yet):
+3.13 also work, 3.14 does not):
 
 ```bash
 conda create -n cs224w python=3.11 -y
@@ -41,7 +41,7 @@ conda activate cs224w
 jupyter lab
 ```
 
-Choose the kernel **Python 3.11 (cs224w)** (Kernel → Change Kernel), then open the two notebooks in this folder and run them **in order**: 03 first, then 05. Notebook 05's final summary
+Choose the kernel **Python 3.11 (cs224w)** (Kernel → Change Kernel), then open notebooks 03 and 05 and run them **in order**: 03 first, then 05. Notebook 05's final summary
 compares its 10-seed results with the 10-seed baselines that notebook 03 saves. Both also score the holdout
 (Congress 118) at the end, with 10 seeds.
 
@@ -66,15 +66,15 @@ Do not install the `cs224w` pins (pandas 3.1, pyarrow 26) in this environment. T
 outside the project folder, and its results to `src/baselines_results/kumo_engine_<run mode>/`.
 
 - Kumo Engine publishes wheels for Linux x86-64, Windows and macOS. NVIDIA's own examples use Linux, which is the
-  safest choice. The notebook has been run end to end on macOS (quick mode); Windows is untested.
-- The notebook has not been timed on a GPU. In quick mode (1 trial of 1 epoch per task and fold) it took 8 minutes
-  on an Apple-silicon laptop. `RUN_MODE = "fast"` trains about 10 to 15 times as much, and `"normal"` about 4 times
+  safest choice. The saved outputs come from a full run (`RUN_MODE = "best"`) on Linux with an NVIDIA RTX 4080.
+  The notebook also runs end to end on macOS in quick mode. Windows is untested.
+- In quick mode (1 trial of 1 epoch per task and fold) the notebook took 8 minutes on an Apple-silicon laptop. `RUN_MODE = "fast"` trains about 10 to 15 times as much, and `"normal"` about 4 times
   that again, so start with `fast`.
 
 ## Notes
 
-- These notebooks have not been timed on a GPU yet. Building the graphs and features runs on the CPU and takes a
-  few minutes per fold; training runs on the GPU.
+- Building the graphs and features runs on the CPU and takes a few minutes per fold. Training runs on the GPU. On
+  an RTX 4080, section B of notebook 03 took about 95 minutes for 10 seeds.
 - GPU results can differ slightly from CPU results for the same seed: some GPU operations are not bitwise
   deterministic (the code warns about them instead of failing). Means over 10 seeds are the numbers to compare.
 - `RUN = "quick"` (notebook 03) or `QUICK = True` (notebook 05) runs a 2-epoch smoke test to check the setup.

@@ -285,8 +285,6 @@ Random AP equals the base rate: 0.028 in Congress 117 and 0.044 in Congress 118.
 
 Kumo Relational is above chance on both test Congresses, but it stays well below the committee report rate and far below the gradient-boosted trees. A committee's track record is the strongest single signal for advancement (Figure 9), and with day-0 inputs the frozen model recovers only a small part of it from the context bills.
 
-**Earlier runs.** Our earlier Kumo runs reported AUROC 0.671 on Congress 117 and 0.667 on Congress 118. They used a broader label (any action mentioning "reported" within 180 days, 1,033 positives in Congress 117, mostly committee markup votes), committee referrals not cut by date, and settings tuned on Congress 117. Those numbers are superseded by the aligned run above.
-
 ## 6. Cosponsor prediction
 
 ### 6.1 Task and metrics
@@ -385,8 +383,6 @@ Our trained models win mostly through the pair features (Section 6.3). Kumo give
 | Sponsor history (+ current Congress), our best heuristic | 0.353 [0.297, 0.408] | 0.249 | 0.204 | 0.307 [0.257, 0.358] | 0.200 | 0.184 |
 
 The 200-bill samples are somewhat easier than average: on all evaluation bills, sponsor history scores 0.307 on Congress 117 (5,101 bills) and 0.297 on Congress 118 (5,138 bills). On the same bills, Kumo reaches about 87% (117) and 90% (118) of sponsor history, and it trails the simple prior-cosponsorship count on every metric. Given the same pair features, the frozen model ranks candidates a little below the heuristics built from those features, and well below our trained models (Section 6.3).
-
-**Earlier runs.** An earlier cosponsor run reported Recall@20 0.254 on 50 bills of Congress 117, close to a prior-cosponsorship count at 0.297. It used a different candidate pool (day-0 cosponsors kept as negatives) and prior counts that included some later signatures, so it is superseded by the aligned run above.
 
 **What we learned using Kumo.** Four practical lessons from developing these runs still hold. First, columns whose test values never appear in the context, such as the Congress number or absolute dates, can flip predictions, so we removed them. Second, counting the distinct scores per bill catches inputs that never reach the model: without pair features, Kumo produced exactly two scores per bill, one per gender, because gender was the only attribute that differed between candidates for the same bill. Third, results vary with the context sample, so we always average several samples. Fourth, a model that is given a larger context is still in-context learning, not training: no weight changes, so we report every Kumo result as frozen.
 
@@ -611,7 +607,7 @@ We set out to predict two things about a new bill on the day it is introduced: w
 - Strong features come first. On both tasks, most of the gain over heuristics comes from features the model sees *without* the graph: the bill's own features for advancement, and the pair features for cosponsor prediction. A no-graph control and a tabular model told us this early.
 - The graph helps when it carries new information. Better message passing on the same graph added a few thousandths, while a new relation the data always had (bill to earlier version) added +0.04, with or without message passing. Checking in the data that a signal is missing, and testing it cheaply as raw counts, was the best predictor of what would work.
 - Validation needs care at this resolution. Seed noise is about the size of the effects we were chasing: moving from 3 to 10 seeds changed which baseline was best on advancement validation, and a single validation Congress let a lucky GraphGym design through. Requiring a gain on two validation Congresses fixed that. Even so, prefix training, adopted on 3 seeds, kept only a small validation gain with 10 seeds and almost none on test.
-- A frozen foundation model is a useful reference point, not a replacement. Aligned with our protocol, Kumo Relational needed no training and was above chance on both tasks, but it scored 0.578 AUROC on advancement, below the committee report rate (0.726), and reached about 87% to 90% of sponsor history on cosponsor prediction, below a simple prior-cosponsorship count. Like our GNNs, it depended on being handed the right pair features.
+- A frozen foundation model is a useful reference point, not a replacement. Scored with our protocol, Kumo Relational needed no training and was above chance on both tasks, but it scored 0.578 AUROC on advancement, below the committee report rate (0.726), and reached about 87% to 90% of sponsor history on cosponsor prediction, below a simple prior-cosponsorship count. Like our GNNs, it depended on being handed the right pair features.
 
 **Limitations and what is next.**
 - One development fold. Every number comes from fold 117, with validation Congress 115 as a guard. Running all six rolling folds (112-117) with paired tests would make the conclusions firmer, especially the small prefix-training gain.
@@ -626,7 +622,7 @@ We set out to predict two things about a new bill on the day it is introduced: w
 - `CS224W - 01 Data Parsing.ipynb` and `src/data_processing/`: data download (`bulk_bill_download.sh`, `fetch_congress.py`) and the XML-to-Parquet ETL (`parsers.py`). The parsed tables are in `data/parsed/`.
 - `CS224W - 02 Data Exploration.ipynb` and `src/exploration/`: the evidence for the split and every exploration chart in `report_figures/`.
 - `CS224W - 03 Heuristic & Graph Baselines.ipynb` and `src/baselines/`: every baseline in this report, with saved results in `src/baselines_results/`.
-- `CS224W - 04 Kumo Relational (Corrected).ipynb`: the aligned Kumo Relational runs (day-0 tables, leak checks, hop selection on validation, scoring on 117 and 118).
+- `CS224W - 04 Kumo Relational.ipynb`: the Kumo Relational runs (day-0 tables, leak checks, hop selection on validation, scoring on 117 and 118).
 - `CS224W - 05 Graph Based Improvements.ipynb` and `src/improvements/`: lineage edges (`lineage_memory.py`), prefix training (`prefix_supervision.py`), rank-transformed features and the locked-test scoring.
 
 ## References
