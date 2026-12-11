@@ -20,13 +20,13 @@ Install PyTorch with CUDA **with pip inside the environment**. PyTorch no longer
 the pip command for your CUDA version from <https://pytorch.org/get-started/locally/>, for example:
 
 ```bash
-pip install torch --index-url https://download.pytorch.org/whl/cu124
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu124
 ```
 
 Then the rest of the packages, and register the environment as a Jupyter kernel:
 
 ```bash
-pip install pandas==3.1.0 numpy==2.4.6 scipy==1.17.1 pyarrow==26.0.1 scikit-learn torch_geometric==2.8.1 matplotlib jupyterlab ipykernel
+python -m pip install pandas==3.1.0 numpy==2.4.6 scipy==1.17.1 pyarrow==26.0.1 scikit-learn torch_geometric==2.8.1 matplotlib jupyterlab ipykernel
 python -m ipykernel install --user --name cs224w --display-name "Python 3.11 (cs224w)"
 python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"   # should print True and the GPU
 ```
@@ -55,8 +55,8 @@ numbers under pandas 2.3, so this one environment runs the whole notebook:
 ```bash
 conda create -n kumo python=3.12 -y
 conda activate kumo
-pip install torch --index-url https://download.pytorch.org/whl/cu124   # Kumo Engine needs torch >= 2.7
-pip install kumo-engine scipy jupyterlab ipykernel
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu124   # Kumo Engine needs torch >= 2.7
+python -m pip install kumo-engine scipy jupyterlab ipykernel
 python -m ipykernel install --user --name kumo --display-name "Python 3.12 (kumo)"
 python -c "import kumo.engine as k, torch; print(k.__version__, torch.cuda.is_available())"   # 1.2.0 True
 ```
