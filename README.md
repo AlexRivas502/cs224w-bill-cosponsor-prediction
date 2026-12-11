@@ -4,8 +4,8 @@ CS224W final project (Fall 2026), Andrew Lawlor and Alex Rivas.
 
 We turn 20 years of U.S. Congress records (Congresses 108-118) into a leak-free temporal graph and predict, on the
 day a bill is introduced, (1) whether it will be reported out of committee within 180 days and (2) who will
-cosponsor it in the next 30 days. The write-up is in [`final_report.md`](final_report.md), with full details in
-[`TECHNICAL_APPENDIX.md`](TECHNICAL_APPENDIX.md).
+cosponsor it in the next 30 days. The write-up is the blog post in [`medium_post.md`](medium_post.md), with exact definitions, configurations and
+complete result tables in the [technical appendix (PDF)](TECHNICAL_APPENDIX.pdf).
 
 ## Notebooks
 
