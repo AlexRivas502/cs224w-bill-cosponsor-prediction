@@ -3,7 +3,8 @@
 Local versions of notebooks 03 (baselines) and 05 (improvements) for a machine with an NVIDIA GPU. They are the
 same as the Colab notebooks, with three differences: no Google Drive, the GPU is picked automatically, and every
 model is trained with 10 seeds (0-9) instead of 3. They read the same `data/parsed/` and `src/` as the Colab
-notebooks.
+notebooks. The folder also has a Kumo Engine notebook that trains a relational GNN with Kumo (see the Kumo Engine
+section below; it needs its own environment).
 
 ## Environment (conda)
 
@@ -43,6 +44,32 @@ jupyter lab
 Choose the kernel **Python 3.11 (cs224w)** (Kernel → Change Kernel), then open the two notebooks in this folder and run them **in order**: 03 first, then 05. Notebook 05's final summary
 compares its 10-seed results with the 10-seed baselines that notebook 03 saves. Both also score the holdout
 (Congress 118) at the end, with 10 seeds.
+
+## Kumo Engine notebook (its own environment)
+
+`CS224W - 04 Kumo Engine (trained GNN, local GPU).ipynb` trains a relational GNN with Kumo Engine, NVIDIA's
+open-source (Apache-2.0) local runtime: no account, API key or subscription. Kumo Engine requires pandas below 3
+and pyarrow below 25, so it cannot share the `cs224w` environment. Our pipeline gives identical tasks and baseline
+numbers under pandas 2.3, so this one environment runs the whole notebook:
+
+```bash
+conda create -n kumo python=3.12 -y
+conda activate kumo
+pip install torch --index-url https://download.pytorch.org/whl/cu124   # Kumo Engine needs torch >= 2.7
+pip install kumo-engine scipy jupyterlab ipykernel
+python -m ipykernel install --user --name kumo --display-name "Python 3.12 (kumo)"
+python -c "import kumo.engine as k, torch; print(k.__version__, torch.cuda.is_available())"   # 1.2.0 True
+```
+
+Do not install the `cs224w` pins (pandas 3.1, pyarrow 26) in this environment. Then open the notebook with the
+**Python 3.12 (kumo)** kernel. It writes its tables and Kumo's scratch (a few GB) to `~/cs224w_kumo_engine/`,
+outside the project folder, and its results to `src/baselines_results/kumo_engine_<run mode>/`.
+
+- Kumo Engine publishes wheels for Linux x86-64, Windows and macOS. NVIDIA's own examples use Linux, which is the
+  safest choice. The notebook has been run end to end on macOS (quick mode); Windows is untested.
+- The notebook has not been timed on a GPU. In quick mode (1 trial of 1 epoch per task and fold) it took 8 minutes
+  on an Apple-silicon laptop. `RUN_MODE = "fast"` trains about 10 to 15 times as much, and `"normal"` about 4 times
+  that again, so start with `fast`.
 
 ## Notes
 
