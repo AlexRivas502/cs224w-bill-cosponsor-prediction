@@ -18,7 +18,7 @@ The story has four parts. First, a leak-free setup: we split by whole Congresses
 
 All data comes from the Congress.gov API [6]: legislators, committees, and every bill with its sponsor, cosponsors (and the date each signed on), committee referrals and actions. For bills we used the bulk BILLSTATUS files on GovInfo [7]. Figure 1 shows the resulting tables (row counts per Congress in the Data Exploration notebook, plot A).
 
-![Figure 1](https://hackmd.io/_uploads/SJlvuvOeXx.png)
+![Figure 1](report_figures/fig_schema_compact.png)
 
 *Figure 1: Relational schema for Congresses 108-118 (row counts per table, arrows point from foreign key to primary key).*
 
@@ -36,7 +36,7 @@ A random split would leak the future: for 40% of evaluation bills, a near-identi
 
 Most results use fold 117: train on 109-115, validate on 116, retrain on 109-116, test on 117 (Congress 108 serves only as history). A change is adopted only if it gains at least 0.005 Recall@20 (or 0.01 AUROC) on two validation Congresses, 116 and 115, because one is too noisy to pick among many candidates (Appendix C.4). **Congress 118 is locked**: never used for any choice, and scored once at the end. Kumo follows the same protocol, with our labels and bills, and settings chosen on validation only. Exact labels and candidate pools are in Appendix A.2.
 
-![](https://hackmd.io/_uploads/SyK5dDOlQe.png)
+![](report_figures/fig_rolling_split.png)
 
 *Figure 2: Rolling-origin evaluation folds.*
 
@@ -56,7 +56,7 @@ TARGET_RELS = [("leg", "sponsors_t", "tbill"), ("leg", "cosp_t", "tbill"),
 EDGE_TYPES = HIST_RELS + REV_RELS + TARGET_RELS      # 11 relations
 ```
 
-![](https://hackmd.io/_uploads/BJho_Dde7x.png)
+![](report_figures/fig_leakfree_graph.png)
 
 *Figure 3: Leak-free graph for target Congress k. History edges run both ways, target bills only receive edges dated on or before their cutoff, and labels are never edges.*
 
@@ -88,7 +88,7 @@ def message_passing(h, edge_index_dict):
 
 **PairMLP** is the same model with message passing switched off, so comparing against it isolates what the graph adds. We skipped GIN, whose extra expressiveness matters for distinguishing graph structures, and HGT, whose per-type attention adds parameters that seven training Congresses are unlikely to support. All models share the same input encoders and output heads (Figure 4).
 
-![](https://hackmd.io/_uploads/ryunODOg7l.png)
+![](report_figures/fig_model_pipeline.png)
 
 *Figure 4: Shared pipeline. One encoder per model, a node head for bill advancement and a link head (two-tower dot product plus a pair-feature MLP) for cosponsor prediction.*
 
@@ -98,7 +98,7 @@ Kumo Relational [4, 5] is a foundation model pretrained on many relational datab
 
 Figure 5 shows this for bill advancement. (1) The context is a set of bills from earlier Congresses, each labeled advanced or stalled. (2) For each test bill, the model reads its neighborhood (sponsor, cosponsors, committees and, at two hops, their other past bills), all dated on or before introduction. (3) The frozen model compares the test bill with the context and outputs a probability that it advances.
 
-![](https://hackmd.io/_uploads/ByqoKrOlmx.png)
+![](report_figures/fig_kumo_icl.png)
 
 *Figure 5: How Kumo Relational predicts bill advancement with in-context learning. Labeled context bills (1) and the test bill's neighborhood up to `num_hops` (2) are given to the frozen model (3), which scores the test bill. The score shown is illustrative.*
 
@@ -138,7 +138,7 @@ Predicting "no" for every bill is 97% accurate, so accuracy is useless. Our head
 
 Committees are the gatekeepers: by first committee, the training-Congress report rate runs from 0.3% (Senate Agriculture) to 23.5% (House Science), against 6.3% overall (Figure 6). So our heuristic is each committee's historical report rate. Logistic regression and gradient-boosted trees on the bill's own features, the standard baseline in relational benchmarks [3], show how much signal exists without any graph.
 
-![](https://hackmd.io/_uploads/ryvROvdeme.png)
+![](report_figures/expl_C4_committee_rates.png)
 
 *Figure 6: Share of bills reported within 180 days by first committee of referral (training Congresses 109-115, committees with 300+ bills). Data Exploration notebook, plot C4.*
 
@@ -169,7 +169,7 @@ Kumo is stable across Congresses and above chance, but 0.14 to 0.15 AUROC below 
 
 **Given a new bill, rank every legislator who could still sign on (same chamber, in office, not the sponsor, not already a cosponsor) by how likely they are to cosponsor within the next 30 days.** The window follows how support arrives: 41.6% of cosponsorships are original cosponsors on day 0, which the model gets as input, and 62.0% are in by day 30 (Figure 7).
 
-![](https://hackmd.io/_uploads/S1_JKPuxXl.png)
+![](report_figures/expl_C2_cosponsor_timing.png)
 
 *Figure 7: Cumulative share of cosponsorships by days since introduction, Congresses 108-118 (original cosponsors count as day 0). Data Exploration notebook, plot C2.*
 
@@ -207,13 +207,13 @@ Both tasks left the same question: if the graph adds so little beyond features, 
 
 **Motivation.** Many bills are reintroductions, a pattern political scientists have traced through text reuse [19]: in the training Congresses, 46% to 62% of new bills have a close title match among the same chamber's bills of the previous three Congresses, and 24% to 35% reuse an earlier title word for word. And supporters come back: among bills with a predecessor, 44% to 52% of the new bill's cosponsors had backed a predecessor, against 7% to 8% for random history bills (Figure 8, Graph Based Improvements notebook, section 2). Yet no edge connected a bill to its earlier version.
 
-![](https://hackmd.io/_uploads/r1ONYPOxml.png)
+![](report_figures/expl_D3_backers_return.png)
 
 *Figure 8: Share of a new bill's cosponsors who sponsored or cosponsored one of its predecessors, compared with random same-chamber history bills (shuffled control). Graph Based Improvements notebook, section 2.*
 
 **The edges.** We add a new relation from history bills to each new bill: its closest same-chamber title matches plus exact title matches, with edge features such as title similarity, same sponsor and how many Congresses back (Appendix E.1). The edges only point from finished bills into the new bill, so they are leak-free. In Congress 117, 59% of target bills get at least one predecessor (Figure 9).
 
-![](https://hackmd.io/_uploads/HJoSYw_xXg.png)
+![](report_figures/fig_leakfree_graph_lineage.png)
 
 *Figure 9: The leak-free graph with the new lineage edges (purple), from earlier versions of a bill to the new bill.*
 
