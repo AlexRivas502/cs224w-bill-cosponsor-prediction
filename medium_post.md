@@ -26,6 +26,8 @@ All data comes from the Congress.gov API [6]: legislators, committees, and every
 
 ![How we cleaned the data](report_figures/tables/t01_data_cleaning.png)
 
+*Table 1: How we cleaned the data. Every step keeps each bill as it was on the day it was introduced.*
+
 ## Evaluation protocol
 
 Both tasks predict at the moment a bill is introduced, using only information dated on or before that moment.
@@ -64,7 +66,11 @@ EDGE_TYPES = HIST_RELS + REV_RELS + TARGET_RELS      # 11 relations
 
 ### What the models see
 
-Each node type gets features describing it *as of* the prediction time, standardized using the training Congresses only. Legislators are described by party, chamber, tenure and past activity, with no ID, so new members can be scored, as in GraphSAGE [8] and PinSAGE [12]. Bills carry their sponsor, day-0 cosponsors, committee referrals and a title embedding, and finished history bills also carry their outcome (Appendix B.1). The cosponsor head also reads 22 leak-free (bill, legislator) pair features, such as how often the candidate backed this sponsor before (Appendix B.2).
+Each node type gets features describing it *as of* the prediction time, standardized using the training Congresses only (Table 2, full lists in Appendix B.1). Legislators have no ID vector, so new members can be scored, as in GraphSAGE [8] and PinSAGE [12], and finished history bills also carry their outcome. The cosponsor head also reads 22 leak-free (bill, legislator) pair features, such as how often the candidate backed this sponsor before (Appendix B.2).
+
+![What each node knows](report_figures/tables/t02_node_features.png)
+
+*Table 2: What each node knows. Features as of the prediction time, with the number of features per node type in parentheses.*
 
 ### Three GNN encoders and a no-graph control
 
@@ -148,7 +154,7 @@ Test Congress 117, mean over 10 seeds, 95% bootstrap CIs in brackets. Every mode
 
 ![Bill advancement, test Congress 117](report_figures/tables/t05_advancement_results.png)
 
-*\* Same bills and label, mean of 5 context samples, 1 hop chosen on validation. Setup below.*
+*Table 3: Bill advancement, test Congress 117. Mean over 10 seeds, 95% bootstrap CIs in brackets. Highlighted: best value in each column. \* Same bills and label, mean of 5 context samples, 1 hop chosen on validation. Setup below.*
 
 The trained models beat the committee heuristic by 0.07 to 0.10 AUROC, and LightGCN-feat's top 100 bills include about 35 of the 364 that advance, against 16 for the heuristic and 3 at random. But most of the signal sits in the bill's own features: gradient-boosted trees reach 0.820, HeteroSAGE and R-GCN stay about 0.015 below them, and LightGCN-feat only ties them (+0.005, within noise). **For this task, a tabular model is the bar the graph has to clear.**
 
@@ -158,7 +164,7 @@ The trained models beat the committee heuristic by 0.07 to 0.10 AUROC, and Light
 
 ![Kumo Relational on bill advancement](report_figures/tables/t06_kumo_advancement.png)
 
-*Random AP equals the base rate: 0.028 in 117 and 0.044 in 118. Kumo is the mean of 5 context samples.*
+*Table 4: Kumo Relational on bill advancement. Same label, every bill of each Congress. Random AP equals the base rate: 0.028 in 117 and 0.044 in 118. Kumo is the mean of 5 context samples.*
 
 Kumo is stable across Congresses and above chance, but 0.14 to 0.15 AUROC below the committee heuristic, with about 6 advancing bills in its top 100. Committee gatekeeping is exactly the kind of pattern a model has to learn from this database, and a frozen model reading 1,600 labeled bills does not recover it.
 
@@ -185,7 +191,7 @@ Test Congress 117 has 5,101 bills with at least one new cosponsor. Learned model
 
 ![Cosponsor prediction, test Congress 117](report_figures/tables/t07_cosponsor_results.png)
 
-*Kumo Relational is scored on a 200-bill sample, so it is compared separately below.*
+*Table 5: Cosponsor prediction, test Congress 117. 5,101 bills, learned models are the mean over 10 seeds. Highlighted: best value in each column. Kumo Relational is scored on a 200-bill sample, so it is compared separately below.*
 
 Every GNN beats the best heuristic by about 0.09 Recall@20, roughly 28%: the model's top 20 holds about 40% of a bill's future cosponsors, against 31%. But most of that gain is already in PairMLP, from combining leak-free pair features with legislator features. Message passing adds at most about 0.01, and the three GNNs cannot be ranked against each other. When a legislator with no earlier cosponsorship in our data signs on, the learned models have ranked them in the top 20 about 23% of the time, against 5% for the heuristics.
 
@@ -194,6 +200,8 @@ Every GNN beats the best heuristic by about 0.09 Recall@20, roughly 28%: the mod
 Each (legislator, bill) candidate is a row with three pair features dated on or before introduction (a small subset of the 22 our models read), and the context is 250 positive and 250 negative pairs from the two previous Congresses (Appendix F.1). Per-pair scoring is slow, so we score every eligible candidate of 200 random bills per Congress, and score our heuristics on the same bills and pools.
 
 ![Kumo Relational on cosponsor prediction](report_figures/tables/t08_kumo_cosponsor.png)
+
+*Table 6: Kumo Relational on cosponsor prediction. The same 200 random bills per Congress and the same candidate pools. Highlighted: best value in each column.*
 
 Kumo trails both heuristics on both Congresses, reaching about 87% (117) and 90% (118) of sponsor history. The prior-cosponsorship count simply sorts candidates by one of Kumo's own three features, and it beats the frozen model. These samples are somewhat easier than average, so we compare Kumo only with heuristics on the same bills.
 
@@ -232,6 +240,8 @@ h_tbill = h_tbill + out(r)
 
 ![Where the lineage gain comes from](report_figures/tables/t09_lineage_ablation.png)
 
+*Table 7: Where the lineage gain comes from. Validation Recall@20, 10 seeds.*
+
 Lineage adds about +0.04 whether or not the model passes messages, and message passing adds about +0.005 either way. **The win came from exposing a relation the data always had, not from a more powerful propagation rule.** Adding a candidate signal as plain counts to PairMLP takes minutes and proved a cheap, reliable test (PairMLP with lineage counts reaches 0.440 on test).
 
 ### Prefix training: learning from every day of a bill's support
@@ -248,7 +258,7 @@ Kumo Relational never learns from our data, so its gap could simply mean it was 
 
 ![Training Kumo instead of prompting it](report_figures/tables/t10_kumo_trained.png)
 
-*\* Frozen Kumo was scored on 200-bill samples only. Trained Kumo is a single run per task and Congress.*
+*Table 8: Training Kumo instead of prompting it. All evaluation bills, 95% bootstrap CIs in brackets. The heuristic row is the committee report rate for advancement and sponsor history for cosponsor prediction. Highlighted: our final model. \* Frozen Kumo was scored on 200-bill samples only. Trained Kumo is a single run per task and Congress.*
 
 **Reading.** Training lifts Kumo by +0.08 (117) and +0.10 (118) AUROC on advancement, but it stays below the committee heuristic. On cosponsor prediction it reaches only 74% (117) and 60% (118) of sponsor history. It never sees our engineered pair features, such as how often a candidate backed this sponsor, and learns them from the raw tables worse than a simple count. A general architecture is no substitute for task-specific features and relations, the same lesson our own models taught.
 
@@ -256,7 +266,7 @@ Kumo Relational never learns from our data, so its gap could simply mean it was 
 
 ![What else we tried](report_figures/tables/t11_what_else.png)
 
-*Lineage and prefix training use 10 seeds on cosponsor prediction (prefix training's change is over lineage). All advancement values and the other ideas use 3 seeds. Seed standard deviations are 0.002 to 0.009, so no advancement idea is distinguishable from the reference.*
+*Table 9: What else we tried. Change against the best baseline on validation Congress 116. Highlighted: the two adopted ideas. Lineage and prefix training use 10 seeds on cosponsor prediction (prefix training's change is over lineage). All advancement values and the other ideas use 3 seeds. Seed standard deviations are 0.002 to 0.009, so no advancement idea is distinguishable from the reference.*
 
 The GraphGym design [22] gained +0.006 on Congress 116 but only +0.003 on 115, below the bar, and lost 0.011 on test (Appendix E.3): the winner's curse of picking the best of many candidates on one validation set. This is why every change must beat the reference on **both** validation Congresses. The rank map [23] and the other ideas [25, 26, 27, 28] are in Appendix E.4 and E.5.
 
@@ -266,11 +276,11 @@ On advancement, nothing beat LightGCN-feat beyond seed noise. Even lineage faile
 
 ## Final results
 
-The table brings together the best model of each kind on fold 117 and on **Congress 118, the locked test**, scored once with every choice frozen. For Congress 118, Congress 117 only sets the number of epochs (and, for trained Kumo, the AutoML trial), and we retrain on 109-117.
+Table 10 brings together the best model of each kind on fold 117 and on **Congress 118, the locked test**, scored once with every choice frozen. For Congress 118, Congress 117 only sets the number of epochs (and, for trained Kumo, the AutoML trial), and we retrain on 109-117.
 
 ![Final results](report_figures/tables/t12_final_results.png)
 
-*† Scored on 200 random bills per Congress with the same pools. These bills are easier than average, so compare this row only with sponsor history on the same sample. Every other row is scored on all bills.*
+*Table 10: Final results. Every choice frozen, locked Congress 118 scored once. Highlighted: the final model for each task. Sponsor history and the committee report rate are the best heuristics, and HeteroSAGE is the best baseline on cosponsor validation. On advancement, LightGCN-feat is both the best baseline and the final model. † Scored on 200 random bills per Congress with the same pools. These bills are easier than average, so compare this row only with sponsor history on the same sample. Every other row is scored on all bills.*
 
 The findings hold on the Congress nothing was tuned on. On cosponsor prediction, the final model's top 20 holds almost half of a bill's future cosponsors (Recall@20 0.455 on 117 and 0.448 on 118), about +0.06 (16%) over the best baseline on both test Congresses and about 51% over the best heuristic on 118. Lineage alone also scores 0.448 on 118, so the gain is lineage's. On advancement, LightGCN-feat stays best (0.815), with gradient-boosted trees close behind (0.811). Kumo, frozen or trained, stays below the heuristics on both tasks. Locked-test results for every trained baseline and heuristic are in Appendix D.3.
 
